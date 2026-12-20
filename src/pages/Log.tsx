@@ -27,7 +27,7 @@ export default function Log() {
             {recent.map((e) => (
               <li key={e.id} className="flex justify-between">
                 <span>{t(`log.${e.kind}`)}</span>
-                <span className="text-slate-500">{timeFmt.format(e.at)}</span>
+                <span className="text-slate-400">{timeFmt.format(e.at)}</span>
               </li>
             ))}
           </ul>

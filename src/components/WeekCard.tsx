@@ -61,7 +61,7 @@ export default function WeekCard({ baby, now }: { baby: Baby | undefined; now: n
             <li key={i}>{m[lang]}</li>
           ))}
         </ul>
-        <p className="mt-1 text-xs text-slate-500">{t('week.milestonesNote')}</p>
+        <p className="mt-1 text-xs text-slate-400">{t('week.milestonesNote')}</p>
       </div>
 
       <div>

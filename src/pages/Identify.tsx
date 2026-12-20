@@ -101,7 +101,7 @@ export default function Identify() {
       <div className="flex flex-col gap-4">
         <h1 className="text-xl font-bold">{t('identify.signsTitle')}</h1>
         <p className="text-slate-400">{t('identify.signsHint')}</p>
-        <p className="text-xs text-slate-500">{t('identify.videoComingSoon')}</p>
+        <p className="text-xs text-slate-400">{t('identify.videoComingSoon')}</p>
         <ul className="flex flex-col gap-2">
           {signs.map((s) => (
             <li key={s.id}>
@@ -215,7 +215,7 @@ export default function Identify() {
 
       <p className="text-sm text-slate-400">{t('followUp.scheduled', { minutes: FOLLOW_UP_AFTER_MIN })}</p>
 
-      <p className="text-xs text-slate-500">{t('app.disclaimer')}</p>
+      <p className="text-xs text-slate-400">{t('app.disclaimer')}</p>
       <button className="btn-ghost" onClick={reset}>
         {t('identify.startOver')}
       </button>
