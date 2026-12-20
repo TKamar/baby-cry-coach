@@ -14,7 +14,7 @@ How every change to Listening Coach is specified, built, checked and shipped. Th
 | 6 | **Review** | Correctness, security, simplicity; findings fixed with a test | `/code-review`, `security-review`, `simplify`, `superpowers:requesting-code-review` |
 | 7 | **Verify** | The real app in a browser, phone size, he + en | `superpowers:verification-before-completion`, Playwright |
 | 8 | **Integrate** | Pull request using the template; all CI jobs green; the owner merges | `superpowers:finishing-a-development-branch` |
-| 9 | **Deploy** | Preview per PR, production from `main` (hosting not chosen yet) | `engineering:deploy-checklist` |
+| 9 | **Deploy** | Cloudflare Pages: a preview URL per PR, production from `main` ([ADR 0002](adr/0002-hosting-cloudflare-pages.md)); open the preview on a phone in he + en before merging | `engineering:deploy-checklist` |
 
 Small fixes may skip stages 1–4, never 5–8.
 
@@ -25,6 +25,7 @@ Small fixes may skip stages 1–4, never 5–8.
 - [ ] `npm run lint`, `npm run build` and `npm run lhci` pass.
 - [ ] Every new UI string is in `he.json` and `en.json`; layouts use logical utilities only (`ms-*`, `pe-*`, `start-*`…).
 - [ ] No user media or personal data leaves the device; no new third-party scripts, trackers or cookies.
+- [ ] Anything new the page loads (a script, frame, media or connection) is allowed in `public/_headers` by the narrowest directive, and the e2e suite reports no CSP violations.
 - [ ] Medical or advice texts are marked for professional review (see below).
 - [ ] README, ROADMAP and CLAUDE.md updated when behaviour, commands or structure change.
 - [ ] Reviewed, and every finding fixed or answered in the PR.
@@ -39,7 +40,12 @@ Small fixes may skip stages 1–4, never 5–8.
 | `lighthouse` | Accessibility ≥ 0.95 and best practices ≥ 0.9 fail; performance ≥ 0.85 warns | yes (a11y, best practices) |
 | `CodeQL` | Static security analysis (`security-extended`), also weekly | for new alerts at or above the code-scanning threshold (by default: error, or high/critical security severity) |
 
-A red check does not stop a merge by itself: these become merge-blocking only once the owner marks them as required status checks in branch protection for `main`. Until then, the owner merges only when every job is green.
+The repository ruleset `main` protects the branch:
+- Changes arrive only through a pull request. No direct pushes, force pushes or deletion, for admins too.
+- `check`, `audit`, `e2e`, `lighthouse` and `analyze` (CodeQL) must pass, on a branch that is up to date with `main`.
+- CodeQL alerts at error, high or critical severity block the merge.
+- Review threads must be resolved.
+- The owner can bypass only inside a pull request (see the audit exception below).
 
 Dependabot opens weekly grouped update PRs for npm packages and GitHub Actions. Actions are pinned to commit SHAs.
 
@@ -48,7 +54,7 @@ Dependabot opens weekly grouped update PRs for npm packages and GitHub Actions. 
 The audit has its own job, so every other check still reports on the change.
 
 1. Fix it in the same PR: update the package, or add an `overrides` entry and explain it in the commit message.
-2. If no fixed version exists yet: open a dated issue with the advisory link, whether the vulnerable code reaches users (production dependency, or service-worker code that is bundled from build tools) or only runs at build time, and when to revisit. The owner then decides whether to merge with only the `audit` job red (an admin bypass once branch protection is on). `npm audit` has no allowlist, so that issue is the record of the exception; the weekly Dependabot update picks up the fix when it ships.
+2. If no fixed version exists yet: open a dated issue with the advisory link, whether the vulnerable code reaches users (production dependency, or service-worker code that is bundled from build tools) or only runs at build time, and when to revisit. The owner then decides whether to merge with only the `audit` job red (the owner's ruleset bypass, which works only inside a pull request). `npm audit` has no allowlist, so that issue is the record of the exception; the weekly Dependabot update picks up the fix when it ships.
 
 ## Branches and commits
 

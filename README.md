@@ -30,6 +30,10 @@ npm run dev        # http://localhost:5173 (add --host to open it from your phon
 
 How we work, the quality gates and the Definition of Done: [docs/PROCESS.md](docs/PROCESS.md).
 
+### Deployment
+
+Cloudflare Pages builds every pull request into a preview URL and deploys `main` to production ([ADR 0002](docs/adr/0002-hosting-cloudflare-pages.md)). Security headers, including a strict Content Security Policy, are in [`public/_headers`](public/_headers). `npm run preview` serves them too, and the e2e tests fail on any CSP violation.
+
 ## What works today
 
 - **Onboarding**: what the app is, the disclaimer, then an optional baby profile. "Delete all data" brings it back.
@@ -51,7 +55,8 @@ src/
   i18n/           i18next setup and he/en string files (a test checks both have the same keys)
   pages/          Screens: Home, Identify, Log, Learn, Settings
   components/     Shared UI bits
-e2e/              Playwright end-to-end and accessibility tests
+public/_headers   Security headers (CSP) for Cloudflare Pages and `vite preview`
+e2e/              Playwright end-to-end, accessibility and security-header tests
 docs/
   PROCESS.md      How we work: flow per feature, Definition of Done, CI gates
   ROADMAP.md      What to build next

@@ -9,3 +9,4 @@ One short file per significant decision: a technology, a structure, or a trade-o
 | # | Decision | Status |
 |---|----------|--------|
 | [0001](0001-on-device-pwa-stack.md) | On-device PWA stack | Accepted |
+| [0002](0002-hosting-cloudflare-pages.md) | Hosting on Cloudflare Pages, with strict security headers | Accepted |
