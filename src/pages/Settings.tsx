@@ -1,24 +1,10 @@
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { db, deleteAll, exportAll, type Baby } from '../db/db'
+import BabyForm from '../components/BabyForm'
+import LanguageToggle from '../components/LanguageToggle'
+import { deleteAll, exportAll } from '../db/db'
 
 export default function Settings() {
-  const { t, i18n } = useTranslation()
-  const [baby, setBaby] = useState<Baby>({ name: '', birthDate: '' })
-  const [saved, setSaved] = useState(false)
-
-  useEffect(() => {
-    void db.babies
-      .toCollection()
-      .first()
-      .then((b) => b && setBaby(b))
-  }, [])
-
-  async function save() {
-    const id = await db.babies.put(baby)
-    setBaby({ ...baby, id })
-    setSaved(true)
-  }
+  const { t } = useTranslation()
 
   async function download() {
     const data = await exportAll()
@@ -32,55 +18,21 @@ export default function Settings() {
 
   async function wipe() {
     if (!confirm(t('settings.deleteConfirm'))) return
+    // The app goes back to onboarding, because the "onboarded" flag is deleted too.
     await deleteAll()
-    setBaby({ name: '', birthDate: '' })
   }
-
-  const field = 'mt-1 w-full rounded-xl bg-slate-900 px-3 py-2'
 
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-xl font-bold">{t('settings.title')}</h1>
 
-      <section className="card flex gap-2">
-        <span className="me-auto self-center">{t('settings.language')}</span>
-        {(['he', 'en'] as const).map((lng) => (
-          <button
-            key={lng}
-            className={lng === i18n.language ? 'btn-primary' : 'btn-ghost'}
-            onClick={() => i18n.changeLanguage(lng)}
-          >
-            {lng === 'he' ? 'עברית' : 'English'}
-          </button>
-        ))}
+      <section className="card flex items-center gap-2">
+        <span className="me-auto">{t('settings.language')}</span>
+        <LanguageToggle />
       </section>
 
-      <section className="card flex flex-col gap-3">
-        <label>
-          {t('settings.babyName')}
-          <input className={field} value={baby.name} onChange={(e) => setBaby({ ...baby, name: e.target.value })} />
-        </label>
-        <label>
-          {t('settings.birthDate')}
-          <input
-            type="date"
-            className={field}
-            value={baby.birthDate}
-            onChange={(e) => setBaby({ ...baby, birthDate: e.target.value })}
-          />
-        </label>
-        <label>
-          {t('settings.dueDate')}
-          <input
-            type="date"
-            className={field}
-            value={baby.dueDate ?? ''}
-            onChange={(e) => setBaby({ ...baby, dueDate: e.target.value || undefined })}
-          />
-        </label>
-        <button className="btn-primary" onClick={save} disabled={!baby.birthDate}>
-          {saved ? t('settings.saved') : t('settings.save')}
-        </button>
+      <section className="card">
+        <BabyForm submitLabel={t('settings.save')} savedLabel={t('settings.saved')} />
       </section>
 
       <section className="card flex flex-col gap-2">

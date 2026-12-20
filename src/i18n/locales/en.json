@@ -18,6 +18,48 @@
     "awakeFor": "Awake for {{time}}",
     "noLog": "Nothing in the log yet"
   },
+  "onboarding": {
+    "welcomeTitle": "Welcome to Listening Coach",
+    "welcomeBody": "When your baby cries, the app helps you look and listen, and suggests what to try first.",
+    "points": [
+      "You tell the app what you see and hear. It suggests the most likely need and what to do, in order.",
+      "After you try, tell the app what helped. Over time it learns what works for your baby.",
+      "Everything stays on this phone. No account, no uploads."
+    ],
+    "disclaimerTitle": "Before you start",
+    "disclaimer": "This is a parenting and learning tool, not a medical device. It does not diagnose anything. If something worries you, or your baby seems unwell, see a doctor. In an emergency call {{number}}.",
+    "accept": "I understand, continue",
+    "profileTitle": "About your baby",
+    "profileHint": "The age helps the app compare with typical feeding times and wake windows. You can change this later in Settings.",
+    "skip": "Skip for now",
+    "finish": "Start"
+  },
+  "followUp": {
+    "title": "Did it help?",
+    "body": "{{time}} ago the main need looked like {{need}}. What helped in the end?",
+    "somethingElse": "Something else",
+    "nothing": "Nothing has helped yet",
+    "skip": "Don't ask about this one",
+    "thanks": "Thanks! The app will take this into account next time.",
+    "dismiss": "Close",
+    "nothingHint": "It is fine to try the next step on the list. If the crying goes on or something worries you, it is worth checking with a doctor.",
+    "scheduled": "In {{minutes}} minutes the home screen will ask whether it helped. Your answers help the app learn what works for your baby."
+  },
+  "week": {
+    "title": "Your week",
+    "weekN": "Week {{week}}",
+    "monthsN": "{{months}} months",
+    "corrected": "corrected age",
+    "wakeWindow": "Typical wake window around now: about {{time}}",
+    "feedInterval": "Feeds often come about every {{time}}, and every baby is different",
+    "growthSpurtNow": "Many babies go through a growth spurt around this age: more feeds and more fussiness for a few days are common.",
+    "growthSpurtSoon": "A common growth-spurt age is coming up in the next few days. More hunger than usual is normal then.",
+    "milestonesTitle": "Things many babies start doing around now",
+    "milestonesNote": "Every baby develops at their own pace. If something worries you, it is worth checking with your doctor or baby clinic.",
+    "sleepTitle": "Safe sleep",
+    "noProfile": "Add your baby's date of birth to see a card for each week.",
+    "addProfile": "Add in Settings"
+  },
   "identify": {
     "redFlagsTitle": "First, is any of these happening?",
     "noneOfThese": "None of these",
@@ -47,7 +89,8 @@
     "sinceFeed": "Fed {{minutes}} minutes ago",
     "recentFeed": "Fed very recently",
     "awake": "Awake for {{minutes}} minutes",
-    "growthSpurt": "An age when growth spurts are common"
+    "growthSpurt": "An age when growth spurts are common",
+    "personal": "What helped your baby before: {{action}}"
   },
   "emergency": {
     "title": "Please see a doctor now",

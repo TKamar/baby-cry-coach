@@ -26,9 +26,12 @@ npm run dev        # http://localhost:5173 (add --host to open it from your phon
 | `npm run build` | Type-check and build to `dist/` |
 | `npm run preview` | Serve the built app locally |
 
-## What works today (v0.1)
+## What works today
 
+- **Onboarding**: what the app is, the disclaimer, then an optional baby profile. "Delete all data" brings it back.
 - **Identify flow**: red-flag check → body signs the parent sees → sound heard (5 sounds or "not sure") → main and second need, confidence, ordered action steps, tips and "based on".
+- **"Did it help?"**: 10 minutes after a result, Home asks what helped. The answers become per-baby weights (`src/engine/personal.ts`, values in `src/content/tuning.json`) that nudge future results.
+- **Your week**: a Home card with the baby's week, typical wake window and feeding interval, growth-spurt notices, milestones and a safe-sleep tip (`src/content/weeks.json`).
 - **Log**: one-tap fed / fell asleep / woke up / diaper. Feeds the engine with time since feed and time awake.
 - **Learn**: how to listen, and one card per sound.
 - **Settings**: language, baby name, birth date and due date (corrected age for premature babies), export and delete all data.
@@ -55,7 +58,8 @@ See `src/engine/score.ts`. In short:
 2. Every need starts at 1, then is adjusted by context: time since the last feed vs. the usual interval for the age, time awake vs. the wake window, a recent feed (burp), growth-spurt age.
 3. Each sign multiplies the needs it supports (weights in `src/content/signs.json`).
 4. The sound the parent heard multiplies its need by 3.
-5. The top two needs pick the action steps from `src/content/combinations.json`; confidence is the gap between them.
+5. Personal weights from earlier "did it help?" answers multiply each need (between 0.6 and 2, from the last 30 answers).
+6. The top two needs pick the action steps from `src/content/combinations.json`; confidence is the gap between them.
 
 Weights and age values are **starting guesses** to tune with real feedback. They live in content files so they can change without touching code.
 

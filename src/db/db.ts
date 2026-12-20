@@ -29,15 +29,25 @@ export interface CrySession {
   primary: NeedId
   secondary: NeedId
   confidence: number
-  /** Filled in by the "did it help?" follow-up (not built yet). */
+  /** When the parent answered or skipped "did it help?". Unset = not asked yet. */
+  feedbackAt?: number
+  /** true = something helped, false = nothing helped, unset = skipped. */
   helped?: boolean
+  /** The need that helped, when `helped` is true. */
   whatHelped?: NeedId
+}
+
+/** Small app state, kept in the database so "delete all data" resets it too. */
+export interface Meta {
+  key: 'onboardedAt'
+  value: number
 }
 
 export const db = new Dexie('baby-cry-coach') as Dexie & {
   babies: EntityTable<Baby, 'id'>
   log: EntityTable<LogEntry, 'id'>
   sessions: EntityTable<CrySession, 'id'>
+  meta: EntityTable<Meta, 'key'>
 }
 
 db.version(1).stores({
@@ -46,12 +56,17 @@ db.version(1).stores({
   sessions: '++id, at',
 })
 
+db.version(2).stores({
+  meta: 'key',
+})
+
 export async function exportAll() {
   return {
     exportedAt: new Date().toISOString(),
     babies: await db.babies.toArray(),
     log: await db.log.toArray(),
     sessions: await db.sessions.toArray(),
+    meta: await db.meta.toArray(),
   }
 }
 

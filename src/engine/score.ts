@@ -77,6 +77,7 @@ export function scoreNeeds(input: EngineInput): EngineResult {
   // Personal weights learned for this baby.
   for (const [need, w] of Object.entries(input.personalWeights ?? {}) as Array<[NeedId, number]>) {
     scores[need] *= w
+    if (w >= MIN_EFFECT) reasons.push({ kind: 'personal', need })
   }
 
   const ranking = NEED_IDS.map((need) => ({ need, score: scores[need] })).sort((a, b) => b.score - a.score)

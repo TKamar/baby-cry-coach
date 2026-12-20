@@ -35,6 +35,8 @@ export type Reason =
   | { kind: 'awake'; minutes: number }
   | { kind: 'recentFeed'; minutes: number }
   | { kind: 'growthSpurt' }
+  /** This need helped this baby before ("did it help?" answers). */
+  | { kind: 'personal'; need: NeedId }
 
 export type EngineResult =
   | { kind: 'emergency'; redFlags: string[] }

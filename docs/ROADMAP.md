@@ -12,10 +12,11 @@ From the product spec. Stages 0 to 2 cost nothing.
 - [ ] Video (8–15 s) or audio-only capture, analysed on the phone; the video never leaves the device.
 - [ ] Guided observation: up to 2 tap questions for signs the sensors could not see.
 - [ ] Sound buttons play an example on long press; pre-select the likely sound.
-- [ ] "Did it help?" follow-up after 10 minutes, updating per-baby `personalWeights`.
-- [ ] Age-based weekly card ("your week"): growth spurts, wake windows, CDC milestones, safe sleep.
+- [x] "Did it help?" follow-up after 10 minutes, updating per-baby `personalWeights`. (In-app card on Home; the phone is not notified while the app is closed.)
+- [ ] Push reminder for the follow-up when the app is in the background (needs Notifications permission; check iOS PWA support).
+- [x] Age-based weekly card ("your week"): growth spurts, wake windows, milestones, safe sleep. Content in `src/content/weeks.json` still needs professional review.
 - [ ] Embedded YouTube lessons per sound (embed only, list in a JSON file).
-- [ ] Onboarding with disclaimer; first-run baby profile.
+- [x] Onboarding with disclaimer; first-run baby profile (can be skipped).
 - [ ] Hosting on Cloudflare Pages or GitHub Pages; Cloudflare Web Analytics.
 - [ ] Professional review of all medical content and red flags.
 
