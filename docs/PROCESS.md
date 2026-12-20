@@ -31,18 +31,24 @@ Small fixes may skip stages 1–4, never 5–8.
 
 ## Quality gates in CI
 
-| Job | What it checks | Blocks merge |
+| Job | What it checks | Fails the PR |
 |-----|----------------|--------------|
-| `check` | `npm audit` (moderate+ in shipped deps, high+ in tooling), lint, unit tests, type-check and build | yes |
+| `check` | Lint, unit tests, type-check and build | yes |
+| `audit` | `npm audit`: moderate+ in production dependencies, high+ in the whole tree | yes |
 | `e2e` | Playwright on Pixel 7 (Chromium) and iPhone 14 (WebKit), he + en, with axe WCAG 2.1 A/AA | yes |
-| `lighthouse` | Accessibility ≥ 0.95 and best practices ≥ 0.9 block; performance ≥ 0.85 warns | yes (a11y, best practices) |
-| `CodeQL` | Static security analysis (`security-extended`), also weekly | yes, for new alerts |
+| `lighthouse` | Accessibility ≥ 0.95 and best practices ≥ 0.9 fail; performance ≥ 0.85 warns | yes (a11y, best practices) |
+| `CodeQL` | Static security analysis (`security-extended`), also weekly | for new alerts at or above the code-scanning threshold (by default: error, or high/critical security severity) |
+
+A red check does not stop a merge by itself: these become merge-blocking only once the owner marks them as required status checks in branch protection for `main`. Until then, the owner merges only when every job is green.
 
 Dependabot opens weekly grouped update PRs for npm packages and GitHub Actions. Actions are pinned to commit SHAs.
 
 ### When `npm audit` fails
 
-Fix it in the same PR (update, or an `overrides` entry with a comment in the commit message). If no fix exists yet and the risk does not reach users (build-time only), record a dated exception in the PR description, with the advisory link and when to revisit.
+The audit has its own job, so every other check still reports on the change.
+
+1. Fix it in the same PR: update the package, or add an `overrides` entry and explain it in the commit message.
+2. If no fixed version exists yet: open a dated issue with the advisory link, whether the vulnerable code reaches users (production dependency, or service-worker code that is bundled from build tools) or only runs at build time, and when to revisit. The owner then decides whether to merge with only the `audit` job red (an admin bypass once branch protection is on). `npm audit` has no allowlist, so that issue is the record of the exception; the weekly Dependabot update picks up the fix when it ships.
 
 ## Branches and commits
 

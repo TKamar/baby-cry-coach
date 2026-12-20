@@ -32,5 +32,6 @@ test-results/
 playwright-report/
 .playwright-mcp/
 
-# Lighthouse CI
+# Lighthouse CI (.lighthouseci = lhci's own run store, lighthouse-report = the reports CI uploads)
 .lighthouseci/
+lighthouse-report/

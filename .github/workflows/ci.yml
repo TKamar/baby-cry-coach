@@ -24,13 +24,25 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # Shipped code: any known moderate+ vulnerability blocks the PR.
-      - run: npm audit --omit=dev --audit-level=moderate
-      # Build and test tooling: high+ blocks; lower ones go through Dependabot.
-      - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  # Its own job, and no other job needs it: an advisory without a fix turns only this
+  # job red, while lint, tests, build, e2e and Lighthouse still report on the change.
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Production dependencies: a known moderate+ vulnerability fails the job.
+      - run: npm audit --omit=dev --audit-level=moderate
+      # The whole tree, build and test tooling included: high+ fails; lower ones go through Dependabot.
+      - run: npm audit --audit-level=high
 
   e2e:
     needs: check
@@ -64,9 +76,11 @@ jobs:
       - run: npm run build
       # Reports stay in the workflow (filesystem target); nothing is uploaded publicly.
       - run: npm run lhci
+      # upload-artifact skips dot-folders, so lhci writes its reports to lighthouse-report/.
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lighthouse-report
-          path: .lighthouseci/
+          path: lighthouse-report/
+          if-no-files-found: error
           retention-days: 7
