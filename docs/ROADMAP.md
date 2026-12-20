@@ -1,6 +1,6 @@
 # Roadmap
 
-From the product spec. Stages 0 to 2 cost nothing.
+From the [product spec](spec/product-spec.md). Stages 0 to 2 cost nothing.
 
 ## Stage 0: feasibility (1–2 weeks)
 
@@ -33,6 +33,6 @@ From the product spec. Stages 0 to 2 cost nothing.
 
 ## Open questions
 
-- App name and branding in both languages (no "Dunstan").
+- App name and branding in both languages (without the original method's name).
 - Who reviews the medical content and red flags.
 - Where the stage-0 test videos come from.

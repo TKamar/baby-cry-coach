@@ -17,6 +17,8 @@ A Hebrew-first, bilingual (he/en) PWA that helps parents understand why a baby i
 
 Follow `docs/PROCESS.md` for every feature: spec (`docs/specs/`) → ADR for big decisions (`docs/adr/`) → UX/UI → plan (`docs/plans/`) → TDD on a feature branch → review (code + security) → browser check in both languages → PR with the template → the owner merges. Use the skills it names at each stage. Its Definition of Done is the bar for "done".
 
+The product spec is `docs/spec/product-spec.md` (Hebrew, public edition; research in `docs/spec/research-cry-audio.md`). Read it before planning a feature, and keep its public-edition rules (`docs/spec/README.md`) when editing it.
+
 ## Commits
 
 - The owner's git identity (Tomer Kamar, GitHub `TKamar`) is always the author. Claude is added only as a `Co-Authored-By:` trailer, never as the sole author. Never pass `--author` or set `GIT_AUTHOR_*` to Claude.
@@ -29,7 +31,7 @@ Follow `docs/PROCESS.md` for every feature: spec (`docs/specs/`) → ADR for big
 - **Content lives in `src/content/*.json`, not in components.** Weights and age values are data, not code.
 - **The engine is pure.** `src/engine/` has no I/O, React or DB imports. Add a test in `score.test.ts` for every behaviour change; red flags must always win.
 - **Engine returns codes, the UI translates them** (e.g. `Reason` objects, sign ids).
-- **Original wording only.** Do not copy text, tables or images from course materials, and never use the "Dunstan" name or the course branding in the app.
+- **Original wording only.** Do not copy text, tables or images from course materials, and never use the original method's name or the course branding, in the app or anywhere in this public repository (docs and commit messages included).
 - **No medical claims.** Say "worth checking", never "diagnoses" or "detects pain". Advice comes only from reviewed content files, never generated at runtime.
 - **Privacy.** No accounts, no tracking cookies, no sending video or audio to any server or cloud AI.
 - **Free tools only** unless the owner decides otherwise.

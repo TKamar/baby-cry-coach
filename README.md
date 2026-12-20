@@ -55,6 +55,7 @@ e2e/              Playwright end-to-end and accessibility tests
 docs/
   PROCESS.md      How we work: flow per feature, Definition of Done, CI gates
   ROADMAP.md      What to build next
+  spec/           The product spec and research review (Hebrew, public edition)
   adr/            Architecture decision records
   specs/, plans/  Per-feature specs and implementation plans
 ```
