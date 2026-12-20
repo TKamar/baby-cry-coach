@@ -8,7 +8,7 @@ A mobile-first web app (PWA) that helps parents work out what a crying baby need
 
 ## Quick start
 
-Requires Node.js 20 or newer.
+Requires Node.js 24 or newer (26 LTS recommended, see `.nvmrc`; with nvm or fnm run `nvm use` / `fnm use`).
 
 ```bash
 git clone https://github.com/TKamar/baby-cry-coach.git
@@ -22,9 +22,13 @@ npm run dev        # http://localhost:5173 (add --host to open it from your phon
 | `npm run dev` | Dev server with hot reload |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:watch` | Tests in watch mode |
+| `npm run test:e2e` | End-to-end tests (Playwright: Android + iPhone, he + en, with an accessibility scan). First time: `npx playwright install chromium webkit` |
 | `npm run lint` | Lint (oxlint) |
 | `npm run build` | Type-check and build to `dist/` |
+| `npm run lhci` | Lighthouse budgets on the built app (run after `build`) |
 | `npm run preview` | Serve the built app locally |
+
+How we work, the quality gates and the Definition of Done: [docs/PROCESS.md](docs/PROCESS.md).
 
 ## What works today
 
@@ -47,7 +51,12 @@ src/
   i18n/           i18next setup and he/en string files (a test checks both have the same keys)
   pages/          Screens: Home, Identify, Log, Learn, Settings
   components/     Shared UI bits
-docs/             Roadmap and notes
+e2e/              Playwright end-to-end and accessibility tests
+docs/
+  PROCESS.md      How we work: flow per feature, Definition of Done, CI gates
+  ROADMAP.md      What to build next
+  adr/            Architecture decision records
+  specs/, plans/  Per-feature specs and implementation plans
 ```
 
 ### How the engine decides

@@ -43,7 +43,7 @@ export default function Home() {
 
       <WeekCard baby={baby} now={now} />
 
-      <p className="text-xs text-slate-500">{t('app.disclaimer')}</p>
+      <p className="text-xs text-slate-400">{t('app.disclaimer')}</p>
     </div>
   )
 }
