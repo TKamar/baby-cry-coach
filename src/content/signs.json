@@ -1,0 +1,24 @@
+{
+  "_note": "Body signs the parent can see. `weights` multiply the score of each need when the sign is present (1 = no effect). Starting values are guesses to tune with real feedback.",
+  "signs": [
+    { "id": "tongue_to_palate", "label": { "he": "הלשון עולה לגג הפה", "en": "Tongue rises to the roof of the mouth" }, "weights": { "hunger": 2.5 } },
+    { "id": "sucking", "label": { "he": "תנועות מציצה או ליקוק שפתיים", "en": "Sucking movements or lip licking" }, "weights": { "hunger": 2.0 } },
+    { "id": "lip_smacking", "label": { "he": "משחק עם הלשון והשפתיים", "en": "Playing with tongue and lips" }, "weights": { "hunger": 1.6 } },
+    { "id": "hand_to_mouth", "label": { "he": "ידיים או אגרוף לפה", "en": "Hands or fist to the mouth" }, "weights": { "hunger": 1.8, "tired": 1.2 } },
+    { "id": "rooting", "label": { "he": "מסובב את הראש לצדדים בחיפוש", "en": "Turns head side to side, searching" }, "weights": { "hunger": 2.0 } },
+    { "id": "oval_mouth", "label": { "he": "פה פתוח בצורת אליפסה (כמו ביצה)", "en": "Mouth open in an oval (egg) shape" }, "weights": { "tired": 2.2 } },
+    { "id": "yawning", "label": { "he": "מפהק", "en": "Yawning" }, "weights": { "tired": 2.0 } },
+    { "id": "red_brows", "label": { "he": "גבות או עפעפיים מאדימים", "en": "Reddening eyebrows or eyelids" }, "weights": { "tired": 1.8 } },
+    { "id": "eye_rubbing", "label": { "he": "משפשף עיניים", "en": "Rubbing eyes" }, "weights": { "tired": 2.0 } },
+    { "id": "staring", "label": { "he": "מבט בוהה או עיניים מבריקות", "en": "Staring gaze or glassy eyes" }, "weights": { "tired": 1.5 } },
+    { "id": "during_or_after_feed", "label": { "he": "הבכי התחיל תוך כדי או מיד אחרי אכילה", "en": "Crying started during or right after a feed" }, "weights": { "burp": 2.0, "gas": 1.2, "hunger": 0.5 } },
+    { "id": "repeating_sound", "label": { "he": "אותו צליל קצר חוזר שוב ושוב", "en": "The same short sound repeats again and again" }, "weights": { "burp": 1.5 } },
+    { "id": "legs_drawn_up", "label": { "he": "מושך רגליים לבטן או מותח אותן בחוזקה", "en": "Pulls legs to the tummy or stretches them stiffly" }, "weights": { "gas": 2.5 } },
+    { "id": "clenched_fists", "label": { "he": "אגרופים קפוצים", "en": "Clenched fists" }, "weights": { "gas": 1.6 } },
+    { "id": "red_wrinkled_face", "label": { "he": "פנים אדומות ומכווצות", "en": "Red, scrunched-up face" }, "weights": { "gas": 1.8 } },
+    { "id": "furrowed_brows", "label": { "he": "גבות מכווצות, נראה \"כועס\"", "en": "Furrowed, \"angry\" brows" }, "weights": { "gas": 1.5 } },
+    { "id": "writhing", "label": { "he": "מתפתל עם הגוף", "en": "Writhing body" }, "weights": { "gas": 1.6, "discomfort": 1.3 } },
+    { "id": "puffing_breath", "label": { "he": "נושף אוויר בחוזקה", "en": "Puffing out air hard" }, "weights": { "discomfort": 2.0 } },
+    { "id": "squirming", "label": { "he": "זז בחוסר מנוחה, לא מוצא תנוחה", "en": "Squirming, can't get comfortable" }, "weights": { "discomfort": 1.7 } }
+  ]
+}

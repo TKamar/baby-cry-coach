@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "bradlc.vscode-tailwindcss",
+    "oxc.oxc-vscode",
+    "vitest.explorer",
+    "lokalise.i18n-ally",
+    "anthropic.claude-code"
+  ]
+}

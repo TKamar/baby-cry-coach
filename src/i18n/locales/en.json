@@ -1,0 +1,97 @@
+{
+  "app": {
+    "name": "Listening Coach",
+    "tagline": "Helps you understand what your baby needs",
+    "disclaimer": "A parenting and learning tool, not a medical device. If something worries you, see a doctor."
+  },
+  "nav": {
+    "home": "Home",
+    "identify": "Identify",
+    "log": "Log",
+    "learn": "Learn",
+    "settings": "Settings"
+  },
+  "home": {
+    "crying": "My baby is crying",
+    "cryingHint": "A few quick questions, then what to do and in what order",
+    "lastFeed": "Fed {{time}} ago",
+    "awakeFor": "Awake for {{time}}",
+    "noLog": "Nothing in the log yet"
+  },
+  "identify": {
+    "redFlagsTitle": "First, is any of these happening?",
+    "noneOfThese": "None of these",
+    "signsTitle": "What do you see?",
+    "signsHint": "Tick everything that fits. You can also skip.",
+    "soundTitle": "What did you hear?",
+    "soundHint": "Go with the sound that repeats most, before the crying turns into screaming",
+    "notSure": "Not sure",
+    "next": "Next",
+    "back": "Back",
+    "result": "Result",
+    "primary": "Main need",
+    "secondary": "Second need",
+    "confidence": "Confidence",
+    "confidenceLow": "low",
+    "confidenceMid": "medium",
+    "confidenceHigh": "high",
+    "whatToDo": "What to do, in order",
+    "tips": "Tips",
+    "basedOn": "Based on",
+    "startOver": "Start over",
+    "videoComingSoon": "On-device video analysis is coming later"
+  },
+  "reason": {
+    "sign": "{{sign}}",
+    "sound": "You heard \"{{sound}}\"",
+    "sinceFeed": "Fed {{minutes}} minutes ago",
+    "recentFeed": "Fed very recently",
+    "awake": "Awake for {{minutes}} minutes",
+    "growthSpurt": "An age when growth spurts are common"
+  },
+  "emergency": {
+    "title": "Please see a doctor now",
+    "body": "What you marked needs a medical check. If it looks serious, call emergency services.",
+    "call": "Call {{number}}"
+  },
+  "log": {
+    "title": "Log",
+    "fed": "Fed",
+    "fellAsleep": "Fell asleep",
+    "wokeUp": "Woke up",
+    "diaper": "Diaper",
+    "empty": "Nothing logged yet",
+    "recent": "Recent entries"
+  },
+  "learn": {
+    "title": "Learn the sounds",
+    "intro": "Each sound comes from a body reflex. Look for the movement and the sound becomes easier to recognise.",
+    "howToListen": "How to listen",
+    "listenTips": [
+      "Hold your baby close in a quiet place and focus on the cry and the body.",
+      "Listen to the sounds before they turn into screaming.",
+      "If you hear several sounds, go with the one that repeats most.",
+      "Changing position (on your shoulder, cradled in your arms) can help you hear more clearly.",
+      "Listening takes time and practice. It is fine not to get it right away."
+    ],
+    "whatYouHear": "What you hear",
+    "whatYouSee": "What you see",
+    "whatToDo": "What to do"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "babyName": "Baby's name",
+    "birthDate": "Date of birth",
+    "dueDate": "Due date (for premature babies)",
+    "save": "Save",
+    "saved": "Saved",
+    "exportData": "Export all data",
+    "deleteData": "Delete all data",
+    "deleteConfirm": "Delete all data from this phone? This cannot be undone."
+  },
+  "time": {
+    "minutes": "{{count}} min",
+    "hours": "{{h}} h {{m}} min"
+  }
+}

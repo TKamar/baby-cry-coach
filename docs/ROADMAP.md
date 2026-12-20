@@ -1,0 +1,37 @@
+# Roadmap
+
+From the product spec. Stages 0 to 2 cost nothing.
+
+## Stage 0: feasibility (1–2 weeks)
+
+- [ ] Test page that runs MediaPipe (`@mediapipe/tasks-vision` Face, Hand and Pose Landmarker; `@mediapipe/tasks-audio` YAMNet) on 20–30 real baby videos, with consent.
+- [ ] Decide per sign whether the sensors detect it reliably (target above 75% vs. manual labels). Signs that fail stay as "guided observation" questions.
+
+## Stage 1: MVP (4–6 weeks)
+
+- [ ] Video (8–15 s) or audio-only capture, analysed on the phone; the video never leaves the device.
+- [ ] Guided observation: up to 2 tap questions for signs the sensors could not see.
+- [ ] Sound buttons play an example on long press; pre-select the likely sound.
+- [ ] "Did it help?" follow-up after 10 minutes, updating per-baby `personalWeights`.
+- [ ] Age-based weekly card ("your week"): growth spurts, wake windows, CDC milestones, safe sleep.
+- [ ] Embedded YouTube lessons per sound (embed only, list in a JSON file).
+- [ ] Onboarding with disclaimer; first-run baby profile.
+- [ ] Hosting on Cloudflare Pages or GitHub Pages; Cloudflare Web Analytics.
+- [ ] Professional review of all medical content and red flags.
+
+## Stage 2: open beta
+
+- [ ] Practice mode (guess the sound, get feedback).
+- [ ] Listening mode (detects crying while the app is open).
+- [ ] Log insights ("most evening crying was gas").
+- [ ] Optional two-parent sync (Supabase free tier; log and settings only, never media).
+
+## Stage 3: app stores
+
+- [ ] Wrap with Capacitor; Google Play first ($25 once), App Store later ($99/year).
+
+## Open questions
+
+- App name and branding in both languages (no "Dunstan").
+- Who reviews the medical content and red flags.
+- Where the stage-0 test videos come from.

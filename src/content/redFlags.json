@@ -1,0 +1,13 @@
+{
+  "_note": "Any red flag overrides every recommendation and shows the 'see a doctor' screen. DRAFT: must be reviewed by a paediatrician before launch.",
+  "emergencyNumber": { "IL": "101", "default": "112" },
+  "redFlags": [
+    { "id": "abnormal_cry", "label": { "he": "בכי צורחני וגבוה באופן חריג, או בכי חלש וגניחה מתמשכת", "en": "Unusually high-pitched screaming, or a weak cry and constant moaning" } },
+    { "id": "fever_under_3m", "label": { "he": "חום של 38 מעלות ומעלה מתחת לגיל 3 חודשים", "en": "Temperature of 38°C or more under 3 months old" } },
+    { "id": "breathing", "label": { "he": "קושי בנשימה או כחלול סביב השפתיים", "en": "Trouble breathing or a bluish tint around the lips" } },
+    { "id": "floppy", "label": { "he": "רפיון, חוסר תגובה או קושי להעיר", "en": "Floppy, unresponsive or hard to wake" } },
+    { "id": "vomit_blood", "label": { "he": "הקאות ירוקות או עם דם, דם בצואה, או מעט חיתולים רטובים", "en": "Green or bloody vomit, blood in stool, or few wet diapers" } },
+    { "id": "inconsolable_2h", "label": { "he": "בכי שלא נרגע בשום דרך יותר משעתיים", "en": "Crying that nothing calms for more than 2 hours" } },
+    { "id": "fontanelle_seizure", "label": { "he": "מרפס בולט או פרכוסים", "en": "A bulging soft spot or seizures" } }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "_note": "Original wording. Course materials were used as a reference only. Every item needs review by a health professional before public release.",
+  "needs": [
+    {
+      "id": "hunger",
+      "sound": { "he": "נֶה", "en": "Neh" },
+      "name": { "he": "רעב", "en": "Hunger" },
+      "hear": {
+        "he": "הברה קצרה שמתחילה בצליל נ, כי הלשון עולה לגג הפה כמו ביניקה.",
+        "en": "A short syllable that starts with an N sound, because the tongue rises to the roof of the mouth as in sucking."
+      },
+      "signs": ["tongue_to_palate", "sucking", "hand_to_mouth", "rooting", "lip_smacking"],
+      "firstAction": { "he": "להאכיל", "en": "Feed" },
+      "tips": [
+        { "he": "כדאי להאכיל כבר בסימנים הראשונים, לפני שהבכי מתגבר.", "en": "Feed at the first cues, before the crying builds up." },
+        { "he": "לפעמים זה צורך במציצה להרגעה ולא באוכל. אם אכל ממש עכשיו, מוצץ יכול לעזור.", "en": "Sometimes it is a need to suck for comfort rather than food. If the baby just ate, a pacifier may help." }
+      ]
+    },
+    {
+      "id": "tired",
+      "sound": { "he": "אָאוּ", "en": "Owh" },
+      "name": { "he": "עייפות", "en": "Tiredness" },
+      "hear": {
+        "he": "צליל פתוח וממושך שנשמע כמו פיהוק, עם פה מעוגל.",
+        "en": "An open, drawn-out sound like a yawn, with a rounded mouth."
+      },
+      "signs": ["oval_mouth", "red_brows", "eye_rubbing", "staring", "yawning"],
+      "firstAction": { "he": "להרדים", "en": "Help to sleep" },
+      "tips": [
+        { "he": "להשכיב כשהתינוק מנומנם אבל עדיין ער, כדי לפתח הרגעה עצמית.", "en": "Lay the baby down drowsy but still awake, to build self-soothing." },
+        { "he": "חדר חשוך, רעש לבן ומעט קשר עין בזמן ההשכבה.", "en": "A dark room, white noise and little eye contact while settling." },
+        { "he": "שינה בטוחה: על הגב, על משטח נפרד, בלי חפצים רכים במיטה.", "en": "Safe sleep: on the back, on a separate surface, with no soft objects in the cot." }
+      ]
+    },
+    {
+      "id": "burp",
+      "sound": { "he": "אֶה", "en": "Eh" },
+      "name": { "he": "אוויר בחזה (גרפס)", "en": "Needs to burp" },
+      "hear": {
+        "he": "צליל קצר וחד שחוזר שוב ושוב, כמו ניסיון להוציא אוויר מהחזה.",
+        "en": "A short, sharp sound repeated again and again, like trying to push air out of the chest."
+      },
+      "signs": ["during_or_after_feed", "repeating_sound"],
+      "firstAction": { "he": "להוציא גרפס", "en": "Burp the baby" },
+      "tips": [
+        { "he": "להחזיק זקוף על הכתף או בישיבה על הברכיים ולטפוח בעדינות על הגב.", "en": "Hold upright on your shoulder or sitting on your lap and pat the back gently." },
+        { "he": "לעשות הפסקות לגרפס באמצע האכלה ובסופה, ולחזור להאכיל רק כשהצליל נעלם.", "en": "Pause for burps during and after feeds, and go back to feeding only once the sound stops." }
+      ]
+    },
+    {
+      "id": "gas",
+      "sound": { "he": "אִיר", "en": "Eairh" },
+      "name": { "he": "גזים וכאב בטן", "en": "Gas and tummy pain" },
+      "hear": {
+        "he": "צליל מתגלגל ודחוף עם ר באמצע, ולרוב בכי צווחני.",
+        "en": "An urgent, rolling sound with an R in the middle, often a shrill cry."
+      },
+      "signs": ["legs_drawn_up", "clenched_fists", "red_wrinkled_face", "furrowed_brows", "writhing"],
+      "firstAction": { "he": "לעזור לשחרר גזים", "en": "Help release gas" },
+      "tips": [
+        { "he": "עיסוי בטן עגול עם כיוון השעון.", "en": "Massage the tummy in circles, clockwise." },
+        { "he": "לקפל את הרגליים אל הבטן ולעשות תנועת אופניים, גם בין התקפים.", "en": "Fold the legs to the tummy and do bicycle movements, also between bouts." },
+        { "he": "להחזיק על האמה עם הבטן למטה (תנוחת \"נמר על עץ\").", "en": "Hold the baby tummy-down along your forearm (the \"tiger in the tree\" hold)." }
+      ]
+    },
+    {
+      "id": "discomfort",
+      "sound": { "he": "הֶה", "en": "Heh" },
+      "name": { "he": "אי נוחות", "en": "Discomfort" },
+      "hear": {
+        "he": "נשיפה חזקה של אוויר שנשמעת כמו ה, כמו התנשפות.",
+        "en": "A strong puff of air that sounds like an H, like panting."
+      },
+      "signs": ["puffing_breath", "squirming"],
+      "firstAction": { "he": "לבדוק מה מפריע", "en": "Check what is bothering the baby" },
+      "tips": [
+        { "he": "לבדוק חיתול, חום או קור, בגדים ותנוחה.", "en": "Check the diaper, too hot or too cold, clothes and position." },
+        { "he": "לחפש תפרחת חיתולים, תווית מגרדת או שערה שנכרכה סביב אצבע.", "en": "Look for diaper rash, a scratchy label, or a hair wrapped around a finger or toe." }
+      ]
+    }
+  ]
+}

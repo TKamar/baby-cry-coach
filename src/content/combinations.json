@@ -1,0 +1,100 @@
+{
+  "_note": "What to do when two needs show up together, keyed by primary need and then secondary need. Rule of thumb: relieve physical discomfort first (burp, gas, diaper), then the basic need (food or sleep). Original wording, needs professional review.",
+  "hunger": {
+    "hunger": [
+      { "he": "להאכיל עכשיו.", "en": "Feed now." }
+    ],
+    "tired": [
+      { "he": "להאכיל.", "en": "Feed." },
+      { "he": "אחרי האכלה, להשכיב לישון.", "en": "After the feed, put the baby down to sleep." }
+    ],
+    "burp": [
+      { "he": "להוציא גרפס קודם.", "en": "Burp first." },
+      { "he": "אחר כך להאכיל.", "en": "Then feed." }
+    ],
+    "gas": [
+      { "he": "להאכיל.", "en": "Feed." },
+      { "he": "אם הבכי נמשך אחרי האכלה, לעזור לשחרר גזים.", "en": "If the crying goes on after the feed, help release gas." }
+    ],
+    "discomfort": [
+      { "he": "להאכיל.", "en": "Feed." },
+      { "he": "אם עדיין לא נרגע, לבדוק חיתול, בגדים וטמפרטורה.", "en": "If still unsettled, check the diaper, clothes and temperature." }
+    ]
+  },
+  "tired": {
+    "hunger": [
+      { "he": "להשכיב לישון עם משהו למצוץ (מוצץ או יניקה קצרה).", "en": "Settle for sleep with something to suck (a pacifier or a short feed)." }
+    ],
+    "tired": [
+      { "he": "להרדים עכשיו.", "en": "Help the baby sleep now." }
+    ],
+    "burp": [
+      { "he": "להוציא גרפס.", "en": "Burp the baby." },
+      { "he": "אחר כך להשכיב לישון.", "en": "Then put the baby down to sleep." }
+    ],
+    "gas": [
+      { "he": "להרדים תוך כדי עזרה לגזים: עיסוי בטן או החזקה בתנוחת \"נמר על עץ\".", "en": "Settle to sleep while helping with gas: tummy massage or the \"tiger in the tree\" hold." }
+    ],
+    "discomfort": [
+      { "he": "למצוא מה מפריע (חיתול, חום, בגדים).", "en": "Find what is bothering the baby (diaper, heat, clothes)." },
+      { "he": "אחר כך להשכיב לישון.", "en": "Then put the baby down to sleep." }
+    ]
+  },
+  "burp": {
+    "hunger": [
+      { "he": "להוציא גרפס.", "en": "Burp the baby." },
+      { "he": "אחר כך להאכיל, או לתת משהו למצוץ אם אכל לא מזמן.", "en": "Then feed, or offer something to suck if the baby ate recently." }
+    ],
+    "tired": [
+      { "he": "להוציא גרפס.", "en": "Burp the baby." },
+      { "he": "אחר כך להשכיב לישון.", "en": "Then put the baby down to sleep." }
+    ],
+    "burp": [
+      { "he": "להוציא גרפס עכשיו.", "en": "Burp now." }
+    ],
+    "gas": [
+      { "he": "עיסוי בטן ותנוחות שעוזרות לשחרר גם גרפס וגם גזים.", "en": "Tummy massage and holds that help release both burps and gas." }
+    ],
+    "discomfort": [
+      { "he": "להוציא גרפס.", "en": "Burp the baby." },
+      { "he": "אם עדיין לא נרגע, לבדוק מה עוד מפריע.", "en": "If still unsettled, check what else is bothering the baby." }
+    ]
+  },
+  "gas": {
+    "hunger": [
+      { "he": "לעזור לשחרר גזים.", "en": "Help release gas." },
+      { "he": "אחר כך להאכיל, או לתת משהו למצוץ.", "en": "Then feed, or offer something to suck." }
+    ],
+    "tired": [
+      { "he": "לעזור לשחרר גזים.", "en": "Help release gas." },
+      { "he": "אחר כך להשכיב לישון.", "en": "Then put the baby down to sleep." }
+    ],
+    "burp": [
+      { "he": "לעזור לשחרר גזים ולהוציא גרפס.", "en": "Help release gas and burp the baby." }
+    ],
+    "gas": [
+      { "he": "לעזור לשחרר גזים עכשיו.", "en": "Help release gas now." }
+    ],
+    "discomfort": [
+      { "he": "לעזור לשחרר גזים.", "en": "Help release gas." },
+      { "he": "אם עדיין לא נרגע, לבדוק מה עוד מפריע.", "en": "If still unsettled, check what else is bothering the baby." }
+    ]
+  },
+  "discomfort": {
+    "hunger": [
+      { "he": "לתת משהו למצוץ כדי להרגיע.", "en": "Offer something to suck to calm the baby." }
+    ],
+    "tired": [
+      { "he": "התינוק עצבני מעייפות וצריך עזרה להירדם: סביבה שקטה, עטיפה, נדנוד.", "en": "The baby is fussy from tiredness and needs help falling asleep: a quiet room, swaddling, rocking." }
+    ],
+    "burp": [
+      { "he": "כנראה נשאר עוד אוויר. להקדיש עוד קצת זמן לגרפס.", "en": "There is probably more air left. Spend a bit more time burping." }
+    ],
+    "gas": [
+      { "he": "התינוק עצבני בגלל גזים. לתת יותר זמן לשחרור גזים.", "en": "The baby is fussy from gas. Give more time to release it." }
+    ],
+    "discomfort": [
+      { "he": "לבדוק חיתול, בגדים, חום או קור, ואם יש משהו שגורם לגירוי או אלרגיה.", "en": "Check the diaper, clothes, too hot or too cold, and anything that might irritate or cause an allergy." }
+    ]
+  }
+}
