@@ -1,4 +1,13 @@
-import { LANGS, expect, identifyNotSure, needAction, skipOnboarding, strings, test } from './fixtures'
+import {
+  LANGS,
+  expect,
+  expectNoSeriousA11yViolations,
+  identifyNotSure,
+  needAction,
+  skipOnboarding,
+  strings,
+  test,
+} from './fixtures'
 
 for (const lang of LANGS) {
   test.describe(`follow-up (${lang})`, () => {
@@ -20,6 +29,7 @@ for (const lang of LANGS) {
       await page.clock.fastForward('11:00')
       await page.clock.runFor('00:31')
       await expect(page.getByRole('heading', { name: s.followUp.title })).toBeVisible()
+      await expectNoSeriousA11yViolations(page)
 
       await page.getByRole('button', { name: needAction('tired', lang) }).click()
       await expect(page.getByText(s.followUp.thanks)).toBeVisible()

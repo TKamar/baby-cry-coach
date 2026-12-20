@@ -1,4 +1,14 @@
-import { LANGS, expect, fill, firstRedFlag, identifyNotSure, skipOnboarding, strings, test } from './fixtures'
+import {
+  LANGS,
+  expect,
+  expectNoSeriousA11yViolations,
+  fill,
+  firstRedFlag,
+  identifyNotSure,
+  skipOnboarding,
+  strings,
+  test,
+} from './fixtures'
 
 for (const lang of LANGS) {
   test.describe(`identify (${lang})`, () => {
@@ -25,6 +35,7 @@ for (const lang of LANGS) {
         'href',
         'tel:101',
       )
+      await expectNoSeriousA11yViolations(page)
     })
   })
 }

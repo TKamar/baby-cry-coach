@@ -1,6 +1,10 @@
 import { LANGS, expect, expectNoSeriousA11yViolations, skipOnboarding, strings, test } from './fixtures'
 
-/** WCAG 2.1 A/AA scan (axe-core) of every screen and step, in both languages. */
+/**
+ * WCAG 2.1 A/AA scan (axe-core) of every screen and step, in both languages.
+ * States that need data (weekly card with a profile, follow-up card, emergency screen)
+ * are scanned in the specs that reach them: onboarding, follow-up and identify.
+ */
 for (const lang of LANGS) {
   test.describe(`accessibility (${lang})`, () => {
     test.use({ lang })
@@ -30,6 +34,15 @@ for (const lang of LANGS) {
         await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible()
         await expectNoSeriousA11yViolations(page)
       }
+    })
+
+    test('log with an entry', async ({ page }) => {
+      const s = strings(lang)
+      await skipOnboarding(page, lang)
+      await page.getByRole('link', { name: s.nav.log }).click()
+      await page.getByRole('button', { name: s.log.fed }).click()
+      await expect(page.getByRole('listitem').filter({ hasText: s.log.fed })).toBeVisible()
+      await expectNoSeriousA11yViolations(page)
     })
 
     test('every identify step and the result', async ({ page }) => {

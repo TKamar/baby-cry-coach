@@ -1,4 +1,4 @@
-import { LANGS, expect, fill, strings, test } from './fixtures'
+import { LANGS, expect, expectNoSeriousA11yViolations, fill, strings, test } from './fixtures'
 
 for (const lang of LANGS) {
   test.describe(`onboarding (${lang})`, () => {
@@ -31,6 +31,7 @@ for (const lang of LANGS) {
 
       await expect(page.getByRole('heading', { name: fill(s.week.weekN, { week: 6 }) })).toBeVisible()
       await expect(page.getByText(s.week.growthSpurtNow)).toBeVisible()
+      await expectNoSeriousA11yViolations(page)
     })
   })
 }
