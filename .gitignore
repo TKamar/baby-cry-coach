@@ -26,3 +26,8 @@ dist-ssr
 
 # Local agent workspace
 .superpowers/
+
+# Playwright
+test-results/
+playwright-report/
+.playwright-mcp/
