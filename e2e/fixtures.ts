@@ -23,12 +23,33 @@ export const needAction = (id: string, lang: Lang) => needsData.needs.find((n) =
 export const signLabel = (id: string, lang: Lang) => signsData.signs.find((s) => s.id === id)!.label[lang]
 export const firstRedFlag = (lang: Lang) => redFlagsData.redFlags[0].label[lang]
 
-/** `lang` option: sets the app language before the page loads. */
+const CSP_TAG = '[csp-violation]'
+
+/**
+ * `lang` option: sets the app language before the page loads.
+ * Every test also fails if the page reports a Content Security Policy violation.
+ */
 export const test = base.extend<{ lang: Lang }>({
   lang: ['he', { option: true }],
   page: async ({ page, lang }, use) => {
-    await page.addInitScript((l) => localStorage.setItem('lang', l), lang)
+    const violations: string[] = []
+    page.on('console', (msg) => {
+      if (msg.text().startsWith(CSP_TAG)) violations.push(msg.text())
+    })
+    await page.addInitScript(
+      ({ l, tag }) => {
+        localStorage.setItem('lang', l)
+        document.addEventListener('securitypolicyviolation', (e) =>
+          console.error(
+            `${tag} ${e.effectiveDirective} blocked ${e.blockedURI || '(inline)'} ` +
+              `at ${e.sourceFile}:${e.lineNumber}:${e.columnNumber} sample=${e.sample}`,
+          ),
+        )
+      },
+      { l: lang, tag: CSP_TAG },
+    )
     await use(page)
+    expect(violations, 'Content Security Policy violations').toEqual([])
   },
 })
 

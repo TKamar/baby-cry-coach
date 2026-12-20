@@ -1,0 +1,12 @@
+# Response headers for Cloudflare Pages: https://developers.cloudflare.com/pages/configuration/headers/
+# `vite preview` serves the /* block too (vite.config.ts), so the e2e tests run under this policy
+# and fail on any violation. When a feature needs more (camera or microphone for recording,
+# YouTube embeds, MediaPipe models), widen only the directive it needs, in that feature's PR.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin

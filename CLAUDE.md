@@ -32,6 +32,7 @@ Follow `docs/PROCESS.md` for every feature: spec (`docs/specs/`) → ADR for big
 - **Original wording only.** Do not copy text, tables or images from course materials, and never use the "Dunstan" name or the course branding in the app.
 - **No medical claims.** Say "worth checking", never "diagnoses" or "detects pain". Advice comes only from reviewed content files, never generated at runtime.
 - **Privacy.** No accounts, no tracking cookies, no sending video or audio to any server or cloud AI.
+- **Security headers.** `public/_headers` holds a strict CSP; every e2e test fails on a CSP violation. A feature that loads something new (camera, YouTube, model files) widens only the directive it needs, in the same PR. Never add `unsafe-inline` or `unsafe-eval`.
 - **Free tools only** unless the owner decides otherwise.
 - Mobile first: large tap targets, one-handed use, dark by default.
 
@@ -40,5 +41,6 @@ Follow `docs/PROCESS.md` for every feature: spec (`docs/specs/`) → ADR for big
 - `src/engine/score.ts`: scoring. `src/engine/age.ts`: age bands and growth spurts (values are guesses to review).
 - `src/content/`: needs, signs (with weights), 25 combinations, red flags.
 - `src/db/`: Dexie schema, log context and follow-up helpers.
-- `e2e/`: Playwright specs; `e2e/fixtures.ts` has the `lang` option and helpers that read texts from the locale files.
+- `e2e/`: Playwright specs; `e2e/fixtures.ts` has the `lang` option, the CSP-violation guard and helpers that read texts from the locale files.
+- `public/_headers`: production response headers (Cloudflare Pages); `vite.config.ts` serves its `/*` block in `vite preview`.
 - `docs/PROCESS.md`: how we work. `docs/ROADMAP.md`: what to build next. `docs/adr/`: decisions.
