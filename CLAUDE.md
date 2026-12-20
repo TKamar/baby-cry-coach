@@ -8,8 +8,19 @@ A Hebrew-first, bilingual (he/en) PWA that helps parents understand why a baby i
 
 ## Commands
 
-- `npm run dev`, `npm test`, `npm run lint`, `npm run build` (build includes `tsc -b`).
-- Run `npm test && npm run lint && npm run build` before committing. CI runs the same.
+- Node 26 LTS (`.nvmrc`; `engines` allows 24+).
+- `npm run dev`, `npm test` (unit, Vitest), `npm run lint`, `npm run build` (includes `tsc -b`).
+- `npm run test:e2e`: Playwright on the production build, Android + iPhone profiles, he + en, with an axe accessibility scan. `npm run lhci`: Lighthouse budgets on `dist/` (run after `build`).
+- Before committing: `npm test && npm run lint && npm run build`; before a PR also `npm run test:e2e && npm run lhci`. CI runs all of these plus `npm audit` and CodeQL.
+
+## Workflow
+
+Follow `docs/PROCESS.md` for every feature: spec (`docs/specs/`) → ADR for big decisions (`docs/adr/`) → UX/UI → plan (`docs/plans/`) → TDD on a feature branch → review (code + security) → browser check in both languages → PR with the template → the owner merges. Use the skills it names at each stage. Its Definition of Done is the bar for "done".
+
+## Commits
+
+- The owner's git identity (Tomer Kamar, GitHub `TKamar`) is always the author. Claude is added only as a `Co-Authored-By:` trailer, never as the sole author. Never pass `--author` or set `GIT_AUTHOR_*` to Claude.
+- Never push to `main` directly; open a PR.
 
 ## Rules
 
@@ -28,5 +39,6 @@ A Hebrew-first, bilingual (he/en) PWA that helps parents understand why a baby i
 
 - `src/engine/score.ts`: scoring. `src/engine/age.ts`: age bands and growth spurts (values are guesses to review).
 - `src/content/`: needs, signs (with weights), 25 combinations, red flags.
-- `src/db/`: Dexie schema and log context.
-- `docs/ROADMAP.md`: what to build next.
+- `src/db/`: Dexie schema, log context and follow-up helpers.
+- `e2e/`: Playwright specs; `e2e/fixtures.ts` has the `lang` option and helpers that read texts from the locale files.
+- `docs/PROCESS.md`: how we work. `docs/ROADMAP.md`: what to build next. `docs/adr/`: decisions.
