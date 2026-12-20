@@ -70,7 +70,7 @@ Texts that give advice or touch health (`src/content/*.json`, red flags, the wee
 
 | Folder | Holds |
 |--------|-------|
-| `docs/spec/` | The product spec. Today it lives in the Claude Doc "אפיון אפליקציית שפת התינוקות"; it should be exported here so every session can read it. |
+| `docs/spec/` | The product spec and the research review, in Hebrew, as public editions ([README](spec/README.md)) |
 | `docs/specs/` | Per-feature specs |
 | `docs/plans/` | Implementation plans |
 | `docs/adr/` | Architecture decision records ([format](adr/README.md)) |
