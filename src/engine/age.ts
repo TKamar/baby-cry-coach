@@ -44,3 +44,36 @@ const GROWTH_SPURTS: Array<[number, number]> = [
 export function inGrowthSpurt(ageDays: number): boolean {
   return GROWTH_SPURTS.some(([from, to]) => ageDays >= from && ageDays <= to)
 }
+
+/** How many days ahead the weekly card warns about a growth spurt. */
+const SPURT_NOTICE_DAYS = 7
+
+export type GrowthSpurtStatus = 'now' | 'soon' | undefined
+
+export function growthSpurtStatus(ageDays: number): GrowthSpurtStatus {
+  if (inGrowthSpurt(ageDays)) return 'now'
+  const soon = GROWTH_SPURTS.some(([from]) => from > ageDays && from - ageDays <= SPURT_NOTICE_DAYS)
+  return soon ? 'soon' : undefined
+}
+
+export interface WeekInfo {
+  /** 1-based week of (corrected) age: days 0–6 are week 1. */
+  week: number
+  /** Whole months, for babies a year and older. */
+  months: number
+  wakeWindowMin: number
+  feedIntervalMin: number
+  growthSpurt: GrowthSpurtStatus
+}
+
+/** Facts for the "your week" card. The UI picks texts from the content files. */
+export function weekInfo(ageDays: number): WeekInfo {
+  const band = ageBand(ageDays)
+  return {
+    week: Math.floor(ageDays / 7) + 1,
+    months: Math.floor(ageDays / 30.44),
+    wakeWindowMin: band.wakeWindowMin,
+    feedIntervalMin: band.feedIntervalMin,
+    growthSpurt: growthSpurtStatus(ageDays),
+  }
+}

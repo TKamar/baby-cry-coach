@@ -1,0 +1,15 @@
+{
+  "_note": "Tuning values for learning and the follow-up. Starting guesses, to adjust with real use.",
+  "personal": {
+    "_note": "Each time a need helped, its weight is multiplied by `up`. Each time the main need was wrong and another need helped, the main need is multiplied by `down`. Only the last `window` answers count, so the weights follow the baby as it grows.",
+    "up": 1.1,
+    "down": 0.95,
+    "min": 0.6,
+    "max": 2,
+    "window": 30
+  },
+  "followUp": {
+    "afterMinutes": 10,
+    "expiresAfterHours": 6
+  }
+}

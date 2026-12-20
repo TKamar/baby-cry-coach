@@ -4,7 +4,8 @@ import { actionSteps, emergencyNumber, getNeed, getSign, needs, redFlags, signs 
 import { scoreNeeds } from '../engine/score'
 import type { EngineResult, NeedId, Reason } from '../engine/types'
 import { db } from '../db/db'
-import { ageInDays, logContext } from '../db/context'
+import { ageInDays, learnedWeights, logContext } from '../db/context'
+import { FOLLOW_UP_AFTER_MIN } from '../db/followUp'
 import { currentLang } from '../i18n'
 
 type Step = 'redFlags' | 'signs' | 'sound' | 'result'
@@ -12,9 +13,12 @@ type Step = 'redFlags' | 'signs' | 'sound' | 'result'
 /**
  * The identify flow: red flags -> body signs -> sound -> result.
  *
+ * Each result is saved as a session; Home asks "did it help?" about it later
+ * (FollowUpCard), and those answers feed back in as personal weights.
+ *
  * TODO (per spec): video/audio capture with on-device MediaPipe analysis that
- * pre-ticks signs, "guided observation" questions for signs the sensors
- * could not see, and the "did it help?" follow-up after 10 minutes.
+ * pre-ticks signs, and "guided observation" questions for signs the sensors
+ * could not see.
  */
 export default function Identify() {
   const { t } = useTranslation()
@@ -37,6 +41,7 @@ export default function Identify() {
       signs: seen,
       heardSound,
       redFlags: flags,
+      personalWeights: await learnedWeights(),
     })
     setResult(r)
     setStep('result')
@@ -208,6 +213,8 @@ export default function Identify() {
         </section>
       )}
 
+      <p className="text-sm text-slate-400">{t('followUp.scheduled', { minutes: FOLLOW_UP_AFTER_MIN })}</p>
+
       <p className="text-xs text-slate-500">{t('app.disclaimer')}</p>
       <button className="btn-ghost" onClick={reset}>
         {t('identify.startOver')}
@@ -233,6 +240,8 @@ function ReasonList({ reasons }: { reasons: Reason[] }) {
         return t('reason.awake', { minutes: r.minutes })
       case 'growthSpurt':
         return t('reason.growthSpurt')
+      case 'personal':
+        return t('reason.personal', { action: getNeed(r.need).firstAction[lang] })
     }
   }
   // A sign can support several needs; show it once.

@@ -1,0 +1,66 @@
+{
+  "_note": "Content for the 'your week' card. Original wording, written from general public guidance (for example CDC milestones and safe-sleep advice). Babies develop at their own pace: these are things many babies do around this age, not tests. DRAFT: must be reviewed by a health professional before launch.",
+  "milestones": [
+    {
+      "fromWeeks": 0,
+      "items": [
+        { "he": "מסתכל על פנים מקרוב, במיוחד על הפנים שלכם", "en": "Looks at faces up close, especially yours" },
+        { "he": "נבהל או נרגע בתגובה לקולות", "en": "Startles or calms in response to sounds" },
+        { "he": "מרים את הראש לרגע קצר בזמן שכיבה על הבטן", "en": "Lifts the head for a moment during tummy time" }
+      ]
+    },
+    {
+      "fromWeeks": 8,
+      "items": [
+        { "he": "מחייך כשמדברים אליו או מחייכים אליו", "en": "Smiles when you talk or smile to them" },
+        { "he": "משמיע צלילי המיה רכים", "en": "Makes soft cooing sounds" },
+        { "he": "עוקב בעיניים אחרי תנועה שלכם", "en": "Follows your movement with the eyes" },
+        { "he": "מחזיק את הראש לזמן קצר בשכיבה על הבטן", "en": "Holds the head up for a short while during tummy time" }
+      ]
+    },
+    {
+      "fromWeeks": 16,
+      "items": [
+        { "he": "צוחק או משמיע קולות כשמשחקים איתו", "en": "Laughs or makes sounds when you play together" },
+        { "he": "אוחז צעצוע שנותנים לו", "en": "Holds a toy you put in their hand" },
+        { "he": "נשען על האמות בשכיבה על הבטן", "en": "Pushes up on the forearms during tummy time" },
+        { "he": "מכניס ידיים לפה", "en": "Brings hands to the mouth" }
+      ]
+    },
+    {
+      "fromWeeks": 26,
+      "items": [
+        { "he": "מתהפך מהבטן לגב", "en": "Rolls from tummy to back" },
+        { "he": "יושב עם תמיכה", "en": "Sits with support" },
+        { "he": "ממלמל הברות כמו \"בה\" או \"מה\"", "en": "Babbles syllables like \"ba\" or \"ma\"" },
+        { "he": "מזהה פנים מוכרות", "en": "Recognises familiar faces" }
+      ]
+    },
+    {
+      "fromWeeks": 39,
+      "items": [
+        { "he": "יושב בלי תמיכה", "en": "Sits without support" },
+        { "he": "מגיב כשקוראים בשמו", "en": "Responds to their name" },
+        { "he": "מחפש חפץ שנפל", "en": "Looks for an object that dropped" },
+        { "he": "עשוי להירתע מאנשים לא מוכרים", "en": "May be wary of people they don't know" }
+      ]
+    },
+    {
+      "fromWeeks": 52,
+      "items": [
+        { "he": "נעמד בעזרת אחיזה ברהיט", "en": "Pulls up to stand holding furniture" },
+        { "he": "מנופף לשלום", "en": "Waves bye-bye" },
+        { "he": "אומר הברות עם משמעות, כמו \"אמא\" או \"אבא\"", "en": "Says sounds with meaning, like \"mama\" or \"dada\"" },
+        { "he": "מרים חפצים קטנים באגודל ואצבע", "en": "Picks up small things with thumb and finger" }
+      ]
+    }
+  ],
+  "safeSleep": [
+    { "he": "להשכיב לישון תמיד על הגב, גם בשנת היום.", "en": "Always lay the baby on their back to sleep, naps included." },
+    { "he": "מזרן קשיח ושטוח עם סדין מתוח, בלי כריות, שמיכות פוך, מגיני ראש או בובות.", "en": "A firm, flat mattress with a fitted sheet, and no pillows, duvets, bumpers or soft toys." },
+    { "he": "משטח שינה נפרד, רצוי בחדר שלכם בחודשים הראשונים.", "en": "A separate sleep surface, ideally in your room for the first months." },
+    { "he": "לא לחמם יותר מדי: שכבה אחת יותר משלכם, ובלי כובע בבית בזמן השינה.", "en": "Avoid overheating: one layer more than you, and no hat indoors while sleeping." },
+    { "he": "סביבה ללא עישון, בבית וברכב.", "en": "A smoke-free home and car." },
+    { "he": "כשאתם עייפים מאוד, לא להירדם עם התינוק על ספה או כורסה.", "en": "When you are very tired, don't fall asleep with the baby on a sofa or armchair." }
+  ]
+}

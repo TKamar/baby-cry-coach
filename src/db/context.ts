@@ -1,4 +1,11 @@
+import { personalWeights } from '../engine/personal'
 import { db, type Baby } from './db'
+import { feedbackHistory } from './followUp'
+
+/** Weights learned from this baby's "did it help?" answers. */
+export async function learnedWeights() {
+  return personalWeights(feedbackHistory(await db.sessions.toArray()))
+}
 
 const DAY_MS = 24 * 60 * 60 * 1000
 

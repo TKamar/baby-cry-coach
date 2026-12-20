@@ -5,6 +5,9 @@ import Identify from './pages/Identify'
 import Log from './pages/Log'
 import Learn from './pages/Learn'
 import Settings from './pages/Settings'
+import Onboarding from './pages/Onboarding'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db } from './db/db'
 
 const NAV = [
   { to: '/', key: 'home' },
@@ -16,6 +19,18 @@ const NAV = [
 
 export default function App() {
   const { t } = useTranslation()
+  // undefined while loading, null when onboarding has not been completed.
+  const onboarded = useLiveQuery(async () => (await db.meta.get('onboardedAt')) ?? null, [])
+
+  if (onboarded === undefined) return null
+  if (onboarded === null) {
+    return (
+      <main className="mx-auto min-h-dvh max-w-md px-4 pt-6 pb-10">
+        <Onboarding />
+      </main>
+    )
+  }
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
       <main className="flex-1 px-4 pt-6 pb-24">

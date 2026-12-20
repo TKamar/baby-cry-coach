@@ -4,12 +4,17 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { logContext } from '../db/context'
 import { useFormatMinutes } from '../components/Duration'
+import FollowUpCard from '../components/FollowUpCard'
+import WeekCard from '../components/WeekCard'
+import { useNow } from '../components/useNow'
 
 export default function Home() {
   const { t } = useTranslation()
   const fmt = useFormatMinutes()
-  // Re-runs whenever the log changes.
-  const ctx = useLiveQuery(() => db.log.count().then(() => logContext()), [])
+  const now = useNow()
+  // Re-runs whenever the log changes, and every tick of `now`.
+  const ctx = useLiveQuery(() => db.log.count().then(() => logContext(now)), [now])
+  const baby = useLiveQuery(() => db.babies.toCollection().first(), [])
 
   return (
     <div className="flex flex-col gap-6">
@@ -23,6 +28,8 @@ export default function Home() {
         <span className="mt-1 block text-sm font-normal">{t('home.cryingHint')}</span>
       </Link>
 
+      <FollowUpCard now={now} />
+
       <section className="card text-slate-300">
         {ctx?.minutesSinceFeed === undefined && ctx?.minutesAwake === undefined ? (
           <p>{t('home.noLog')}</p>
@@ -33,6 +40,8 @@ export default function Home() {
           </ul>
         )}
       </section>
+
+      <WeekCard baby={baby} now={now} />
 
       <p className="text-xs text-slate-500">{t('app.disclaimer')}</p>
     </div>
