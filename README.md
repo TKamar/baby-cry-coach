@@ -8,7 +8,7 @@ A mobile-first web app (PWA) that helps parents work out what a crying baby need
 
 ## Quick start
 
-Requires Node.js 20 or newer.
+Requires Node.js 24 or newer (26 LTS recommended, see `.nvmrc`; with nvm or fnm run `nvm use` / `fnm use`).
 
 ```bash
 git clone https://github.com/TKamar/baby-cry-coach.git
