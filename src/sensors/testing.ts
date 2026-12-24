@@ -32,6 +32,49 @@ export function faceFrame(blendshapes: Record<string, number> = {}, options: Fac
   return { landmarks, blendshapes, yawDeg: options.yawDeg ?? 0 }
 }
 
+/**
+ * 21 hand landmarks around `center` (the middle-finger knuckle, 9), palm size `size`
+ * (wrist 0 ↔ 9). Open: fingertips spread far from the palm. Closed: fingertips curled into it.
+ */
+export function hand(center: Point, shape: 'open' | 'closed', size = 0.05): Point[] {
+  const { x, y } = center
+  const points: Point[] = Array.from({ length: 21 }, () => ({ x, y }))
+  points[0] = { x, y: y + size }
+  points[5] = { x: x - 0.6 * size, y }
+  points[9] = { x, y }
+  points[13] = { x: x + 0.3 * size, y }
+  points[17] = { x: x + 0.6 * size, y }
+  const tips: Record<number, [number, number]> =
+    shape === 'open'
+      ? { 4: [-1.2, 0], 8: [-0.6, -1.6], 12: [0, -1.8], 16: [0.3, -1.6], 20: [0.6, -1.4] }
+      : { 4: [-0.3, 0.2], 8: [-0.2, 0.3], 12: [0, 0.3], 16: [0.2, 0.3], 20: [0.3, 0.2] }
+  for (const [index, [dx, dy]] of Object.entries(tips)) points[Number(index)] = { x: x + dx * size, y: y + dy * size }
+  return points
+}
+
+/** 33 pose landmarks: shoulders 11/12, hips 23/24, knees 25/26, ankles 27/28, scaled by `scale`. */
+export function pose(knees: 'straight' | 'drawn-up' = 'straight', scale = 1, shiftX = 0): Point[] {
+  const at = (px: number, py: number): Point => ({ x: px * scale + shiftX, y: py * scale })
+  const points: Point[] = Array.from({ length: 33 }, () => at(0.5, 0.2))
+  points[11] = at(0.45, 0.3)
+  points[12] = at(0.55, 0.3)
+  points[23] = at(0.45, 0.6)
+  points[24] = at(0.55, 0.6)
+  if (knees === 'straight') {
+    points[25] = at(0.45, 0.8)
+    points[26] = at(0.55, 0.8)
+    points[27] = at(0.45, 0.95)
+    points[28] = at(0.55, 0.95)
+  } else {
+    // Thigh at 60° from the torso line (shoulder–hip–knee = 60°).
+    points[25] = at(0.45 + 0.2 * Math.sin(Math.PI / 3), 0.6 - 0.2 * Math.cos(Math.PI / 3))
+    points[26] = at(0.55 + 0.2 * Math.sin(Math.PI / 3), 0.6 - 0.2 * Math.cos(Math.PI / 3))
+    points[27] = at(0.6, 0.65)
+    points[28] = at(0.7, 0.65)
+  }
+  return points
+}
+
 /** `count` frames at `fps`, built by `make(i, t)`. */
 export function frames(count: number, fps: number, make: (i: number, t: number) => Partial<Frame>): Frame[] {
   return Array.from({ length: count }, (_, i) => {
