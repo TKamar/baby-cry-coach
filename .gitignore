@@ -35,3 +35,6 @@ playwright-report/
 # Lighthouse CI (.lighthouseci = lhci's own run store, lighthouse-report = the reports CI uploads)
 .lighthouseci/
 lighthouse-report/
+
+# Stage 0 lab: model files and WASM, downloaded by npm run lab:assets
+lab/public/mediapipe/
