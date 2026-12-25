@@ -40,3 +40,57 @@ export interface Segment {
   labels: Partial<Record<Labeller, LabelSet>>
   result?: SegmentResult
 }
+
+/** The length the app will analyse. */
+export const SEGMENT_SEC = 10
+/** A segment at the end of a video may be shorter, but not below this. */
+export const MIN_SEGMENT_SEC = 8
+
+/** A 10-second segment from `startSec`, or 8–10 seconds at the video's end. */
+export function makeSegment(video: Video, startSec: number, adultInView: boolean): Segment {
+  const lengthSec = Math.min(SEGMENT_SEC, video.durationSec - startSec)
+  if (startSec < 0 || lengthSec < MIN_SEGMENT_SEC) {
+    throw new RangeError(`A segment needs at least ${MIN_SEGMENT_SEC} seconds of video from its start.`)
+  }
+  return { videoId: video.id, startSec, lengthSec, adultInView, labels: {} }
+}
+
+/** Saved labels that may no longer change, so labelling stays blind to the scores. */
+export class LabelsLockedError extends Error {
+  constructor(who: Labeller) {
+    super(who === 'A' ? 'These labels are locked: the segment has already been run.' : 'The second labeller already saved this segment.')
+    this.name = 'LabelsLockedError'
+  }
+}
+
+/** A copy of the segment with `who`'s labels. A is locked once the segment has a result; B after the first save. */
+export function applyLabels(segment: Segment, who: Labeller, labels: LabelSet): Segment {
+  if ((who === 'A' && segment.result !== undefined) || (who === 'B' && segment.labels.B !== undefined)) {
+    throw new LabelsLockedError(who)
+  }
+  return { ...segment, labels: { ...segment.labels, [who]: labels } }
+}
+
+/** A segment can be run once the owner has labelled it. */
+export function canRun(segment: Segment): boolean {
+  return segment.labels.A !== undefined
+}
+
+/**
+ * Up to `n` baby-alone segments the owner labelled, for the second labeller: one per video in
+ * order of first appearance, then a second round, and so on.
+ */
+export function pickForSecondLabeller(segments: Segment[], n = 10): Segment[] {
+  const byVideo = new Map<string, Segment[]>()
+  for (const s of segments) {
+    if (s.adultInView || s.labels.A === undefined) continue
+    byVideo.set(s.videoId, [...(byVideo.get(s.videoId) ?? []), s])
+  }
+  const picked: Segment[] = []
+  for (let round = 0; picked.length < n; round++) {
+    const inRound = [...byVideo.values()].flatMap((list) => (round < list.length ? [list[round]] : []))
+    if (inRound.length === 0) break
+    picked.push(...inRound.slice(0, n - picked.length))
+  }
+  return picked
+}
