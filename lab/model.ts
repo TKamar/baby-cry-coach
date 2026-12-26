@@ -19,6 +19,8 @@ export interface Video {
   source: Source
   ageBand: AgeBand
   durationSec: number
+  /** When it was added (epoch ms), to list videos in order. Never exported. */
+  addedAt?: number
 }
 
 export interface SegmentResult {
