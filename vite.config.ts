@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
-/** The `/*` block of public/_headers (Cloudflare Pages format), so `vite preview` serves the production headers. */
+/** The `/*` block of public/_headers (Cloudflare `_headers` format), so `vite preview` serves the production headers. */
 function productionHeaders(): Record<string, string> {
   const headers: Record<string, string> = {}
   let inAllPaths = false

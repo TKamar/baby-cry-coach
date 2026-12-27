@@ -34,7 +34,7 @@ How we work, the quality gates and the Definition of Done: [docs/PROCESS.md](doc
 
 ### Deployment
 
-Cloudflare Pages builds every pull request into a preview URL and deploys `main` to production ([ADR 0002](docs/adr/0002-hosting-cloudflare-pages.md)). Security headers, including a strict Content Security Policy, are in [`public/_headers`](public/_headers). `npm run preview` serves them too, and the e2e tests fail on any CSP violation.
+The app runs on Cloudflare Workers as static files: https://baby-cry-coach.tomer-kamar.workers.dev ([ADR 0003](docs/adr/0003-hosting-cloudflare-workers.md)). Cloudflare builds `main` into production and other branches into preview URLs; [`wrangler.jsonc`](wrangler.jsonc) describes the Worker. Security headers, including a strict Content Security Policy, are in [`public/_headers`](public/_headers). `npm run preview` serves them too, and the e2e tests fail on any CSP violation.
 
 ### Stage 0 lab
 
@@ -80,7 +80,8 @@ src/
   pages/          Screens: Home, Identify, Log, Learn, Settings
   components/     Shared UI bits
 lab/              Stage 0 lab page (never shipped): screens, MediaPipe runner, evaluation and export
-public/_headers   Security headers (CSP) for Cloudflare Pages and `vite preview`
+public/_headers   Security headers (CSP) for Cloudflare and `vite preview`
+wrangler.jsonc    The Cloudflare Worker: static files from dist/, no server code
 e2e/              Playwright end-to-end, accessibility and security-header tests
 docs/
   PROCESS.md      How we work: flow per feature, Definition of Done, CI gates

@@ -17,7 +17,8 @@ From the [product spec](spec/product-spec.md). Stages 0 to 2 cost nothing.
 - [x] Age-based weekly card ("your week"): growth spurts, wake windows, milestones, safe sleep. Content in `src/content/weeks.json` still needs professional review.
 - [ ] Embedded YouTube lessons per sound (embed only, list in a JSON file).
 - [x] Onboarding with disclaimer; first-run baby profile (can be skipped).
-- [ ] Hosting on Cloudflare Pages or GitHub Pages; Cloudflare Web Analytics.
+- [x] Hosting on Cloudflare Workers, as static files: https://baby-cry-coach.tomer-kamar.workers.dev ([ADR 0003](adr/0003-hosting-cloudflare-workers.md)).
+- [ ] Cloudflare Web Analytics (the owner decides first; it needs a CSP change).
 - [ ] Professional review of all medical content and red flags.
 
 ## Stage 2: open beta

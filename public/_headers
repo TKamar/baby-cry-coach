@@ -1,4 +1,4 @@
-# Response headers for Cloudflare Pages: https://developers.cloudflare.com/pages/configuration/headers/
+# Response headers for Cloudflare Workers static assets: https://developers.cloudflare.com/workers/static-assets/headers/
 # `vite preview` serves the /* block too (vite.config.ts), so the e2e tests run under this policy
 # and fail on any violation. When a feature needs more (camera or microphone for recording,
 # YouTube embeds, MediaPipe models), widen only the directive it needs, in that feature's PR.

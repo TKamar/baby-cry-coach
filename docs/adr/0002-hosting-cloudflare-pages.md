@@ -1,6 +1,6 @@
 # 0002. Hosting on Cloudflare Pages, with strict security headers
 
-**Status:** Accepted (2026-12-20)
+**Status:** Accepted (2026-12-20). Hosting superseded by [0003](0003-hosting-cloudflare-workers.md) (2026-12-27); the security header policy still applies.
 
 ## Context
 
