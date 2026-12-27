@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useRef, useState } from 'react'
-import { labDb } from '../db'
+import { deleteAllLabData, deleteVideo, labDb } from '../db'
 import { hashFile } from '../hash'
 import { makeSegment, type AgeBand, type Source, type Video } from '../model'
 import { closeVideo, openVideo } from '../runner/video'
@@ -55,6 +55,19 @@ export function Videos({ files, openFile }: Props) {
     const record: Video = { id: pending.id, source, ageBand, durationSec: pending.durationSec, addedAt: Date.now() }
     await labDb.videos.add(record)
     setSelected(pending.id)
+    setPending(undefined)
+  }
+
+  async function removeVideo(id: string, name: string) {
+    if (!window.confirm(`Delete ${name} and all its segments, labels and results? This cannot be undone.`)) return
+    await deleteVideo(id)
+    if (selected === id) setSelected(undefined)
+  }
+
+  async function removeEverything() {
+    if (!window.confirm('Delete every video, segment, label and result in the lab? This cannot be undone.')) return
+    await deleteAllLabData()
+    setSelected(undefined)
     setPending(undefined)
   }
 
@@ -130,11 +143,17 @@ export function Videos({ files, openFile }: Props) {
                     {v.source}, {v.ageBand} months, {seconds(v.durationSec)}, {count} segment{count === 1 ? '' : 's'}
                   </span>
                   {!files.has(id) && <span className="text-slate-500">open the file again to use it</span>}
+                  <button className={`${quietButtonClass} ms-auto`} onClick={() => void removeVideo(id, name)}>
+                    Delete {name}
+                  </button>
                 </li>
               )
             })}
           </ul>
         )}
+        <p className="mt-3 text-sm text-slate-400">
+          A family that withdraws: open their video once to see its V number, then delete it. Its labels and scores go with it.
+        </p>
       </section>
 
       {video && url && (
@@ -169,6 +188,16 @@ export function Videos({ files, openFile }: Props) {
                 </li>
               ))}
           </ul>
+        </section>
+      )}
+
+      {videos.length > 0 && (
+        <section className={panelClass}>
+          <h2 className="mb-2 font-semibold">End of Stage 0</h2>
+          <p className="mb-3 text-sm text-slate-400">After exporting the results, delete everything the lab keeps.</p>
+          <button className={quietButtonClass} onClick={() => void removeEverything()}>
+            Delete all lab data
+          </button>
         </section>
       )}
     </div>

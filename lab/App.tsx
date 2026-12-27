@@ -34,14 +34,12 @@ export function App() {
   const current = tabs.some((t) => t.id === tab) ? tab : tabs[0].id
 
   const openFile = (id: string, file: File) => setFiles((previous) => new Map(previous).set(id, file))
+  const shown = (id: Tab) => current === id
 
-  function screen() {
-    if (current === 'speed') return <SpeedCheck />
-    if (!secure) return <p className={`${panelClass} text-amber-300`}>{new InsecureContextError().message}</p>
-    if (current === 'videos') return <Videos files={files} openFile={openFile} />
-    if (current === 'label') return <Label key={who} who={who} files={files} />
-    if (current === 'run') return <Run files={files} />
-    return <Report />
+  /** Switching screens only hides the others: a run keeps going while you label. Players pause. */
+  function show(change: () => void) {
+    document.querySelectorAll('main video').forEach((v) => (v as HTMLVideoElement).pause())
+    change()
   }
 
   return (
@@ -52,7 +50,7 @@ export function App() {
           <legend className="sr-only">Who is labelling</legend>
           {(['A', 'B'] as const).map((l) => (
             <label key={l} className="flex items-center gap-1">
-              <input type="radio" name="labeller" checked={who === l} onChange={() => setWho(l)} />
+              <input type="radio" name="labeller" checked={who === l} onChange={() => show(() => setWho(l))} />
               {l === 'A' ? 'Labeller A (owner)' : 'Labeller B'}
             </label>
           ))}
@@ -64,13 +62,34 @@ export function App() {
             key={t.id}
             aria-current={t.id === current ? 'page' : undefined}
             className={`rounded px-3 py-1.5 text-sm ${t.id === current ? 'bg-sky-700 text-white' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}`}
-            onClick={() => setTab(t.id)}
+            onClick={() => show(() => setTab(t.id))}
           >
             {t.text}
           </button>
         ))}
       </nav>
-      <main>{screen()}</main>
+      <main>
+        <div hidden={!shown('speed')}>
+          <SpeedCheck />
+        </div>
+        {!secure && !shown('speed') && <p className={`${panelClass} text-amber-300`}>{new InsecureContextError().message}</p>}
+        {secure && (
+          <>
+            <div hidden={!shown('videos')}>
+              <Videos files={files} openFile={openFile} />
+            </div>
+            <div hidden={!shown('label')}>
+              <Label key={who} who={who} files={files} />
+            </div>
+            <div hidden={!shown('run')}>
+              <Run files={files} />
+            </div>
+            <div hidden={!shown('report')}>
+              <Report />
+            </div>
+          </>
+        )}
+      </main>
     </div>
   )
 }

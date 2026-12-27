@@ -2,8 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import signsData from '../../src/content/signs.json'
 import { SENSOR_SIGN_IDS, type SensorSignId } from '../../src/sensors'
-import { labDb } from '../db'
-import { applyLabels, pickForSecondLabeller, type LabelSet, type Labeller, type Segment, type SignLabel } from '../model'
+import { labDb, saveLabels } from '../db'
+import { pickForSecondLabeller, type LabelSet, type Labeller, type Segment, type SignLabel } from '../model'
 import { buttonClass, errorText, panelClass, quietButtonClass, seconds, objectUrl, videoNames, type OpenFiles } from './shared'
 
 const SIGN_TEXT = new Map(signsData.signs.map((s) => [s.id, s.label.en]))
@@ -75,7 +75,7 @@ export function Label({ who, files }: Props) {
     if (!segment || !complete) return
     try {
       const labels: LabelSet = { signs: draft as Record<SensorSignId, SignLabel>, crying: crying! }
-      await labDb.segments.put(applyLabels(segment, who, labels))
+      await saveLabels(segment.id!, who, labels)
       setMessage('Saved.')
     } catch (e) {
       setMessage(errorText(e))
@@ -134,12 +134,6 @@ export function Label({ who, files }: Props) {
                   </div>
                 ))}
               </fieldset>
-              <button
-                className={quietButtonClass}
-                onClick={() => setDraft(Object.fromEntries(SENSOR_SIGN_IDS.map((id) => [id, draft[id] ?? 'absent'])))}
-              >
-                Mark the unanswered signs absent
-              </button>
               <fieldset className="flex items-center gap-4 text-sm">
                 <legend className="mb-1 font-semibold">Is the baby crying?</legend>
                 <label className="flex items-center gap-1">
