@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import signsData from '../../src/content/signs.json'
 import { agreement, evaluateAll, type Outcome, type Rates } from '../analysis/evaluate'
 import { buildExport } from '../analysis/export'
+import { foundSummary } from '../analysis/summary'
 import { labDb } from '../db'
 import { buttonClass, panelClass } from './shared'
 
@@ -24,6 +25,7 @@ export function Report() {
   const rows = evaluateAll(segments)
   const agree = agreement(segments)
   const run = segments.flatMap((s) => (s.result ? [s.result] : []))
+  const found = foundSummary(segments)
 
   function download() {
     const data = buildExport(videos, segments, new Date().toISOString().slice(0, 10))
@@ -90,8 +92,12 @@ export function Report() {
       <section className={panelClass}>
         <h2 className="mb-2 font-semibold">Did the models find the baby?</h2>
         <p className="text-sm">
-          Face in {percent(mean(run.map((r) => r.found.face)), run.length)} of frames · hands in{' '}
-          {percent(mean(run.map((r) => r.found.hands)), run.length)} · body in {percent(mean(run.map((r) => r.found.pose)), run.length)}
+          Over {found.segments} baby-alone segments: face in {percent(found.face, found.segments)} of frames · hands in{' '}
+          {percent(found.hands, found.segments)} · body (shoulders and hips visible) in {percent(found.pose, found.segments)}
+        </p>
+        <p className="mt-1 text-sm text-slate-400">
+          The body model sometimes reports a body that is not there (for example on a close-up of a hand), so the body figure can
+          run high.
         </p>
         <p className="mt-1 text-sm text-slate-400">
           Time per frame on this computer: face {mean(run.map((r) => r.msPerFrame.face)).toFixed(0)} ms, hands{' '}

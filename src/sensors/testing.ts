@@ -75,6 +75,11 @@ export function pose(knees: 'straight' | 'drawn-up' = 'straight', scale = 1, shi
   return points
 }
 
+/** A copy of `points` in which the model reports the given landmarks as not visible (visibility 0.05). */
+export function unseen(points: Point[], indexes: number[]): Point[] {
+  return points.map((p, i) => (indexes.includes(i) ? { ...p, visibility: 0.05 } : p))
+}
+
 /** `count` frames at `fps`, built by `make(i, t)`. */
 export function frames(count: number, fps: number, make: (i: number, t: number) => Partial<Frame>): Frame[] {
   return Array.from({ length: count }, (_, i) => {

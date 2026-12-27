@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { everyOther, foundRates, scoreSegment, SENSOR_SIGN_IDS } from './index'
-import { faceFrame, frames, hand, pose } from './testing'
+import { faceFrame, frames, hand, pose, unseen } from './testing'
 
 const FPS = 10
 
@@ -29,6 +29,15 @@ describe('foundRates', () => {
   it('is the share of frames where each model found the baby', () => {
     const found = foundRates(frames(10, FPS, (i) => (i < 4 ? { face: faceFrame() } : {})))
     expect(found).toEqual({ face: 0.4, hands: 0, pose: 0 })
+  })
+
+  it('counts a body only when its shoulders and hips are visible, not when the model guessed them', () => {
+    const found = foundRates(
+      frames(10, FPS, (i) => ({
+        pose: i < 3 ? pose() : i < 6 ? unseen(pose(), [25, 26, 27, 28]) : unseen(pose(), [11, 12, 23, 24]),
+      })),
+    )
+    expect(found.pose).toBe(0.6)
   })
 })
 

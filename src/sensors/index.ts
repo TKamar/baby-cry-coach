@@ -1,5 +1,5 @@
 // Sign scores from on-device model output. Pure: no MediaPipe runtime, I/O, React or DB.
-import { legsDrawnUp, movement } from './body'
+import { legsDrawnUp, movement, torsoVisible } from './body'
 import { furrowedBrows, ovalMouth, rooting, sucking, yawning } from './face'
 import { clenchedFists, eyeRubbing, handToMouth } from './hands'
 import type { FoundRates, Frame, SignScores } from './types'
@@ -25,13 +25,13 @@ export function scoreSegment(frames: Frame[], fps: number): SignScores {
   }
 }
 
-/** Share of frames with a face, with at least one hand, and with a pose. */
+/** Share of frames with a face, with at least one hand, and with a body whose shoulders and hips are visible. */
 export function foundRates(frames: Frame[]): FoundRates {
   const share = (test: (f: Frame) => boolean) => (frames.length === 0 ? 0 : frames.filter(test).length / frames.length)
   return {
     face: share((f) => f.face !== null),
     hands: share((f) => f.hands.length > 0),
-    pose: share((f) => f.pose !== null),
+    pose: share((f) => f.pose !== null && torsoVisible(f.pose)),
   }
 }
 
