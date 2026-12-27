@@ -38,3 +38,13 @@ lighthouse-report/
 
 # Stage 0 lab: model files and WASM, downloaded by npm run lab:assets
 lab/public/mediapipe/
+
+# Stage 0: phone videos never go into this public repository (Android, WhatsApp, iPhone, older phones).
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.M4V
+*.3gp
+*.3GP

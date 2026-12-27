@@ -1,6 +1,6 @@
 # Stage 0: can the phone see the baby's signs?
 
-**Status:** Draft for the owner's approval (2026-12-24)
+**Status:** Approved by the owner (2026-12-24)
 **From:** [product spec](../spec/product-spec.md), section "מנוע הזיהוי שרץ בטלפון"; [roadmap](../ROADMAP.md), stage 0.
 
 ## Why
@@ -112,7 +112,7 @@ The owner opens the lab on their phone over home Wi-Fi and runs one 10-second se
 
 - **Separate page, never deployed:** `lab/` with its own `index.html` and `vite.lab.config.ts`, started with `npm run lab` (`npm run lab -- --host` for the phone). `vite.config.ts` does not reference it, so `npm run build`, the PWA precache and Cloudflare never include it, and `public/_headers` is unchanged. Stage 1 widens the CSP when the app itself loads the models.
 - **Dependencies:** `@mediapipe/tasks-vision` and `@mediapipe/tasks-audio` 1.5.0 (Apache-2.0). The WASM runtime is served from the installed package, not a CDN.
-- **Models:** a script downloads them from Google's model storage into `lab/public/models/` (git-ignored) and checks a SHA-256 pinned in the script. Face landmarker 3.6 MB, hand landmarker 7.5 MB, pose landmarker full 9.0 MB (lite 5.5 MB), YAMNet 3.9 MB.
+- **Models:** a script downloads them from Google's model storage into `lab/public/mediapipe/models/` (git-ignored, with the WASM files beside it) and checks a SHA-256 pinned in the script. Face landmarker 3.6 MB, hand landmarker 7.5 MB, pose landmarker full 9.0 MB (lite 5.5 MB), YAMNet 3.9 MB.
 - **`src/sensors/`:** pure functions from model output (blendshape maps, landmark arrays, YAMNet class scores) to per-frame measures and per-segment sign scores. No MediaPipe calls, no I/O, no React; plain input types of its own. Unit tests with hand-made landmark data. Stage 1 imports these.
 - **Scoring code** (leave one out, rates, outcome rule, the minimum of 5): pure and unit-tested, in the lab.
 - **Lab screen:** English only, for the owner; not part of the app's he/en strings (my call). React and Tailwind like the app.
