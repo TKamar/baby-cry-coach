@@ -52,7 +52,7 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    // Unit tests only. Playwright specs in e2e/ run with `npm run test:e2e`.
-    include: ['src/**/*.test.ts'],
+    // Unit tests only (the app and the stage 0 lab). Playwright specs in e2e/ run with `npm run test:e2e`.
+    include: ['src/**/*.test.ts', 'lab/**/*.test.ts'],
   },
 })

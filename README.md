@@ -27,12 +27,35 @@ npm run dev        # http://localhost:5173 (add --host to open it from your phon
 | `npm run build` | Type-check and build to `dist/` |
 | `npm run lhci` | Lighthouse budgets on the built app (run after `build`) |
 | `npm run preview` | Serve the built app locally |
+| `npm run lab:assets` | Download the Stage 0 model files (checked by SHA-256) and copy the MediaPipe WASM into `lab/public/mediapipe/` (git-ignored) |
+| `npm run lab` | The Stage 0 lab at http://localhost:5174 (see below) |
 
 How we work, the quality gates and the Definition of Done: [docs/PROCESS.md](docs/PROCESS.md).
 
 ### Deployment
 
 Cloudflare Pages builds every pull request into a preview URL and deploys `main` to production ([ADR 0002](docs/adr/0002-hosting-cloudflare-pages.md)). Security headers, including a strict Content Security Policy, are in [`public/_headers`](public/_headers). `npm run preview` serves them too, and the e2e tests fail on any CSP violation.
+
+### Stage 0 lab
+
+A separate page that tests whether on-device models (MediaPipe face, hand and body landmarks, and YAMNet for crying) can see the signs parents look for, on real baby videos labelled by hand. It is never part of the app: the build, the PWA, the deployment and the security headers do not include it. Design: [docs/specs/2026-12-24-stage0-sensor-feasibility.md](docs/specs/2026-12-24-stage0-sensor-feasibility.md).
+
+```bash
+npm run lab:assets     # once: about 30 MB of model files into lab/public/mediapipe/
+npm run lab            # http://localhost:5174 on the computer
+npm run lab -- --host  # also on the phone over the same Wi-Fi: speed check only
+```
+
+1. **Videos**: open a video, say where it came from, its family code (every video of one baby shares a code; all your own clips are F1) and the baby's age band, and mark 10-second segments (tick "adult in view" when a grown-up's face, body or hands show).
+2. **Label**: Labeller A marks each sign present, absent or "can't see" (choose "can't see" when that part of the baby is out of view). Then switch to Labeller B for the second person: they see only a spread of picked segments, never A's labels or any scores, and their labels lock on save.
+3. **Run**, then **Report**: outcome per sign (camera, confirm or ask), found rates, timing and agreement. Each family is judged with a cut-off learned only from the other families, so a sign needs at least 3 families with it and 3 without. **Export results** downloads `results.json`.
+4. **Speed check**: on the phone, times the models on the first 10 seconds of a video and saves nothing. Labelling needs `crypto.subtle`, which plain HTTP on a phone does not have.
+
+Privacy rules for the lab:
+- Videos never leave the computer. The lab keeps only labels and scores, keyed by a SHA-256 fingerprint of each file, in its own browser storage.
+- Never commit videos, file names, fingerprints, frames or model files. `results.json` has none of them, and only it and the report go into the repo.
+- Ask parents first with the [consent note](docs/stage0/consent-he.md). A family that withdraws: open one of their videos to see its family code, then **Delete** every video with that code on the Videos screen; their labels and scores go with them. When the test is over, export, **Delete all lab data** and delete friends' videos.
+- Phone video files (`*.mp4`, `*.mov`, `*.m4v`, `*.3gp`) are git-ignored, as a guard.
 
 ## What works today
 
@@ -51,10 +74,12 @@ Cloudflare Pages builds every pull request into a preview URL and deploys `main`
 src/
   content/        Bilingual content as JSON (needs, signs + weights, 25 combinations, red flags)
   engine/         Pure TypeScript scoring engine + tests. No I/O.
+  sensors/        Pure sign scores from landmarks and sound (Stage 0) + tests. No I/O, no MediaPipe.
   db/             IndexedDB via Dexie (baby profile, log, cry sessions) and log -> engine context
   i18n/           i18next setup and he/en string files (a test checks both have the same keys)
   pages/          Screens: Home, Identify, Log, Learn, Settings
   components/     Shared UI bits
+lab/              Stage 0 lab page (never shipped): screens, MediaPipe runner, evaluation and export
 public/_headers   Security headers (CSP) for Cloudflare Pages and `vite preview`
 e2e/              Playwright end-to-end, accessibility and security-header tests
 docs/
@@ -63,6 +88,7 @@ docs/
   spec/           The product spec and research review (Hebrew, public edition)
   adr/            Architecture decision records
   specs/, plans/  Per-feature specs and implementation plans
+  stage0/         Stage 0 consent note, and later the results and report
 ```
 
 ### How the engine decides
