@@ -1,6 +1,6 @@
 // The stage 0 decision rule (docs/specs/2026-12-24-stage0-sensor-feasibility.md, "Scoring and the decision").
 import { SENSOR_SIGN_IDS, type SensorSignId } from '../../src/sensors'
-import type { Segment } from '../model'
+import type { Segment, Video } from '../model'
 
 /** Both rates at least this: the camera fills in the sign (the owner's bar). */
 export const CAMERA = 0.75
@@ -8,14 +8,15 @@ export const CAMERA = 0.75
 export const CONFIRM = 0.6
 /** Fewer counted segments than this, present or absent, and the sign is not tested. */
 export const MIN_SEGMENTS = 5
-/** Each group must come from at least this many videos. */
-export const MIN_VIDEOS = 3
+/** Each group must come from at least this many families. */
+export const MIN_FAMILIES = 3
 
 export type Outcome = 'camera' | 'confirm' | 'ask' | 'not-enough-clips'
 
 /** One labelled segment for one sign: the owner's label and the detector's score. */
 export interface Case {
-  videoId: string
+  /** The family's code: all videos of one baby share it. */
+  family: string
   present: boolean
   score: number | null
   crying: boolean
@@ -33,8 +34,8 @@ export interface Rates {
 export interface Counts {
   present: number
   absent: number
-  videosPresent: number
-  videosAbsent: number
+  familiesPresent: number
+  familiesAbsent: number
 }
 
 export interface CaseEvaluation {
@@ -104,14 +105,14 @@ function countCases(cases: Case[]): Counts {
   return {
     present: present.length,
     absent: absent.length,
-    videosPresent: new Set(present.map((c) => c.videoId)).size,
-    videosAbsent: new Set(absent.map((c) => c.videoId)).size,
+    familiesPresent: new Set(present.map((c) => c.family)).size,
+    familiesAbsent: new Set(absent.map((c) => c.family)).size,
   }
 }
 
 /**
  * Baby-alone cases decide the outcome. Every case is judged with the cut-off learned from the
- * baby-alone cases of all other videos, so a video never sets its own cut-off.
+ * baby-alone cases of all other families, so a baby never sets its own cut-off, even across videos.
  */
 export function evaluateCases(cases: Case[]): CaseEvaluation {
   const alone = cases.filter((c) => !c.adultInView)
@@ -119,18 +120,18 @@ export function evaluateCases(cases: Case[]): CaseEvaluation {
   if (
     counts.present < MIN_SEGMENTS ||
     counts.absent < MIN_SEGMENTS ||
-    counts.videosPresent < MIN_VIDEOS ||
-    counts.videosAbsent < MIN_VIDEOS
+    counts.familiesPresent < MIN_FAMILIES ||
+    counts.familiesAbsent < MIN_FAMILIES
   ) {
     return { outcome: 'not-enough-clips', main: null, cryingOnly: null, adultInView: null, counts }
   }
 
   const cutoffs = new Map<string, number>()
-  const cutoffFor = (videoId: string) => {
-    if (!cutoffs.has(videoId)) cutoffs.set(videoId, learnCutoff(alone.filter((c) => c.videoId !== videoId)))
-    return cutoffs.get(videoId)!
+  const cutoffFor = (family: string) => {
+    if (!cutoffs.has(family)) cutoffs.set(family, learnCutoff(alone.filter((c) => c.family !== family)))
+    return cutoffs.get(family)!
   }
-  const judgeCase = (c: Case) => ({ present: c.present, crying: c.crying, judged: judge(c.score, cutoffFor(c.videoId)) })
+  const judgeCase = (c: Case) => ({ present: c.present, crying: c.crying, judged: judge(c.score, cutoffFor(c.family)) })
 
   const mainJudged = alone.map(judgeCase)
   const main = rates(mainJudged)
@@ -145,16 +146,23 @@ export function evaluateCases(cases: Case[]): CaseEvaluation {
   }
 }
 
-/** Every sign at 10 and 5 fps, then the cry check, from labeller A's labels on segments that were run. */
-export function evaluateAll(segments: Segment[]): EvaluationRow[] {
-  const scored = segments.filter((s) => s.result !== undefined && s.labels.A !== undefined)
+/**
+ * Every sign at 10 and 5 fps, then the cry check, from labeller A's labels on segments that were
+ * run. Each segment counts for its video's family; segments whose video is gone are left out.
+ */
+export function evaluateAll(segments: Segment[], videos: Video[]): EvaluationRow[] {
+  const familyOf = new Map(videos.map((v) => [v.id, v.family]))
+  const scored = segments.flatMap((s) => {
+    const family = familyOf.get(s.videoId)
+    return s.result !== undefined && s.labels.A !== undefined && family !== undefined ? [{ ...s, family }] : []
+  })
   const rows: EvaluationRow[] = []
   for (const sign of SENSOR_SIGN_IDS) {
     for (const fps of [10, 5] as const) {
       const cases = scored
         .filter((s) => s.labels.A!.signs[sign] !== 'cant-see')
         .map((s) => ({
-          videoId: s.videoId,
+          family: s.family,
           present: s.labels.A!.signs[sign] === 'present',
           score: s.result!.scores[fps][sign],
           crying: s.labels.A!.crying,
@@ -164,7 +172,7 @@ export function evaluateAll(segments: Segment[]): EvaluationRow[] {
     }
   }
   const cryCases = scored.map((s) => ({
-    videoId: s.videoId,
+    family: s.family,
     present: s.labels.A!.crying,
     score: s.result!.cry,
     crying: s.labels.A!.crying,

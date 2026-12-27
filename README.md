@@ -46,15 +46,15 @@ npm run lab            # http://localhost:5174 on the computer
 npm run lab -- --host  # also on the phone over the same Wi-Fi: speed check only
 ```
 
-1. **Videos**: open a video, say where it came from and the baby's age band, and mark 10-second segments (tick "adult in view" when a grown-up's face, body or hands show).
+1. **Videos**: open a video, say where it came from, its family code (every video of one baby shares a code; all your own clips are F1) and the baby's age band, and mark 10-second segments (tick "adult in view" when a grown-up's face, body or hands show).
 2. **Label**: Labeller A marks each sign present, absent or "can't see" (choose "can't see" when that part of the baby is out of view). Then switch to Labeller B for the second person: they see only a spread of picked segments, never A's labels or any scores, and their labels lock on save.
-3. **Run**, then **Report**: outcome per sign (camera, confirm or ask), found rates, timing and agreement. **Export results** downloads `results.json`.
+3. **Run**, then **Report**: outcome per sign (camera, confirm or ask), found rates, timing and agreement. Each family is judged with a cut-off learned only from the other families, so a sign needs at least 3 families with it and 3 without. **Export results** downloads `results.json`.
 4. **Speed check**: on the phone, times the models on the first 10 seconds of a video and saves nothing. Labelling needs `crypto.subtle`, which plain HTTP on a phone does not have.
 
 Privacy rules for the lab:
 - Videos never leave the computer. The lab keeps only labels and scores, keyed by a SHA-256 fingerprint of each file, in its own browser storage.
 - Never commit videos, file names, fingerprints, frames or model files. `results.json` has none of them, and only it and the report go into the repo.
-- Ask parents first with the [consent note](docs/stage0/consent-he.md). A family that withdraws: open their video once to see its V number, then **Delete** it on the Videos screen; its labels and scores go with it. When the test is over, export, **Delete all lab data** and delete friends' videos.
+- Ask parents first with the [consent note](docs/stage0/consent-he.md). A family that withdraws: open one of their videos to see its family code, then **Delete** every video with that code on the Videos screen; their labels and scores go with them. When the test is over, export, **Delete all lab data** and delete friends' videos.
 - Phone video files (`*.mp4`, `*.mov`, `*.m4v`, `*.3gp`) are git-ignored, as a guard.
 
 ## What works today

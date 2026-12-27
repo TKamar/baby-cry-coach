@@ -4,7 +4,7 @@ import { deleteAllLabData, deleteVideo, labDb, saveLabels } from './db'
 import { LabelsLockedError, type LabelSet, type Segment, type SegmentResult, type Video } from './model'
 import { SENSOR_SIGN_IDS } from '../src/sensors'
 
-const video = (id: string): Video => ({ id, source: 'friend', ageBand: '0-3', durationSec: 30 })
+const video = (id: string): Video => ({ id, family: 'F2', source: 'friend', ageBand: '0-3', durationSec: 30 })
 const segment = (videoId: string, startSec = 0): Segment => ({ videoId, startSec, lengthSec: 10, adultInView: false, labels: {} })
 const labels = (crying: boolean): LabelSet => ({ signs: Object.fromEntries(SENSOR_SIGN_IDS.map((id) => [id, 'absent'])) as LabelSet['signs'], crying })
 const result = { scores: { 10: {}, 5: {} }, found: { face: 1, hands: 1, pose: 1 }, cry: 0, loudnessDb: null, msPerFrame: { face: 1, hands: 1, pose: 1 } } as unknown as SegmentResult

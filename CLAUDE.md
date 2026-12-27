@@ -46,7 +46,7 @@ The product spec is `docs/spec/product-spec.md` (Hebrew, public edition; researc
 - `src/engine/score.ts`: scoring. `src/engine/age.ts`: age bands and growth spurts (values are guesses to review).
 - `src/content/`: needs, signs (with weights), 25 combinations, red flags.
 - `src/db/`: Dexie schema, log context and follow-up helpers.
-- `src/sensors/`: Stage 0 sign scores (face, hands, body, crying). `lab/`: the Stage 0 lab (screens, MediaPipe runner, leave-one-video-out evaluation in `lab/analysis/`, numbers-only export). `docs/stage0/`: consent note and, later, results.
+- `src/sensors/`: Stage 0 sign scores (face, hands, body, crying). `lab/`: the Stage 0 lab (screens, MediaPipe runner, leave-one-family-out evaluation in `lab/analysis/`, numbers-only export). `docs/stage0/`: consent note and, later, results.
 - `e2e/`: Playwright specs; `e2e/fixtures.ts` has the `lang` option, the CSP-violation guard and helpers that read texts from the locale files.
 - `public/_headers`: production response headers (Cloudflare Pages); `vite.config.ts` serves its `/*` block in `vite preview`.
 - `docs/PROCESS.md`: how we work. `docs/ROADMAP.md`: what to build next. `docs/adr/`: decisions.

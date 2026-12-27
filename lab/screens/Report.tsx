@@ -22,7 +22,7 @@ const mean = (values: number[]) => (values.length === 0 ? 0 : values.reduce((a, 
 export function Report() {
   const segments = useLiveQuery(() => labDb.segments.toArray(), []) ?? []
   const videos = useLiveQuery(() => labDb.videos.toArray(), []) ?? []
-  const rows = evaluateAll(segments)
+  const rows = evaluateAll(segments, videos)
   const agree = agreement(segments)
   const run = segments.flatMap((s) => (s.result ? [s.result] : []))
   const found = foundSummary(segments)
@@ -49,7 +49,7 @@ export function Report() {
         <p className="mb-3 text-sm text-slate-400">
           {run.length} segments run. Caught: share of segments with the sign that the model caught. Quiet: share without it where
           the model stayed quiet. Camera ≥ 75% on both, confirm ≥ 60% on both; at least 5 segments with and 5 without, each from 3
-          videos.
+          families. Each family is judged with a cut-off learned only from the other families.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
@@ -59,8 +59,8 @@ export function Report() {
                 <th className="p-1 text-start">fps</th>
                 <th className="p-1 text-start">Outcome</th>
                 <th className="p-1 text-start">Caught / quiet</th>
-                <th className="p-1 text-start">With (videos)</th>
-                <th className="p-1 text-start">Without (videos)</th>
+                <th className="p-1 text-start">With (families)</th>
+                <th className="p-1 text-start">Without (families)</th>
                 <th className="p-1 text-start">Crying only</th>
                 <th className="p-1 text-start">Adult in view</th>
               </tr>
@@ -75,10 +75,10 @@ export function Report() {
                   </td>
                   <td className="p-1">{pair(r.main)}</td>
                   <td className="p-1">
-                    {r.counts.present} ({r.counts.videosPresent})
+                    {r.counts.present} ({r.counts.familiesPresent})
                   </td>
                   <td className="p-1">
-                    {r.counts.absent} ({r.counts.videosAbsent})
+                    {r.counts.absent} ({r.counts.familiesAbsent})
                   </td>
                   <td className="p-1">{pair(r.cryingOnly)}</td>
                   <td className="p-1">{pair(r.adultInView)}</td>

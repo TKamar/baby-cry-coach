@@ -7,8 +7,8 @@ const HASH_A = 'a'.repeat(64)
 const HASH_B = 'b'.repeat(64)
 
 const videos: Video[] = [
-  { id: HASH_A, source: 'own', ageBand: '0-3', durationSec: 40 },
-  { id: HASH_B, source: 'friend', ageBand: '3-6', durationSec: 25 },
+  { id: HASH_A, family: 'F1', source: 'own', ageBand: '0-3', durationSec: 40 },
+  { id: HASH_B, family: 'F3', source: 'friend', ageBand: '3-6', durationSec: 25 },
 ]
 
 const labels: LabelSet = {
@@ -44,12 +44,21 @@ describe('buildExport', () => {
   const exported = buildExport(videos, segments, '2026-12-25')
   const json = JSON.stringify(exported)
 
-  it('renumbers videos and segments in order of first appearance', () => {
-    expect(exported.segments.map((s) => [s.id, s.video, s.source])).toEqual([
-      ['S01', 'V01', 'friend'],
-      ['S02', 'V02', 'own'],
+  it('renumbers videos, families and segments in order of first appearance', () => {
+    expect(exported.segments.map((s) => [s.id, s.video, s.family, s.source])).toEqual([
+      ['S01', 'V01', 'F01', 'friend'],
+      ['S02', 'V02', 'F02', 'own'],
     ])
     expect(exported).toMatchObject({ version: 1, createdOn: '2026-12-25', segmentSec: 10, fps: [10, 5] })
+  })
+
+  it('evaluates by family', () => {
+    expect(exported.evaluation.find((r) => r.sign === 'crying')!.counts).toEqual({
+      present: 2,
+      absent: 0,
+      familiesPresent: 2,
+      familiesAbsent: 0,
+    })
   })
 
   it('counts segments that were not run instead of listing them', () => {

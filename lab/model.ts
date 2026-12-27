@@ -16,6 +16,11 @@ export interface LabelSet {
 export interface Video {
   /** SHA-256 hex of the file, so a reopened file finds its labels. Never exported. */
   id: string
+  /**
+   * A code for the baby's family (F1, F2…), shared by all its videos so the evaluation leaves out
+   * a whole family at a time. The owner's own clips are F1. Says nothing else about the family.
+   */
+  family: string
   source: Source
   ageBand: AgeBand
   durationSec: number
@@ -71,6 +76,12 @@ export function applyLabels(segment: Segment, who: Labeller, labels: LabelSet): 
     throw new LabelsLockedError(who)
   }
   return { ...segment, labels: { ...segment.labels, [who]: labels } }
+}
+
+/** The family codes in use, in number order, and the code for a new family. F1 is the owner's. */
+export function familyChoices(videos: Video[]): { existing: string[]; next: string } {
+  const numbers = [...new Set(videos.map((v) => Number(v.family.slice(1))))].sort((a, b) => a - b)
+  return { existing: numbers.map((n) => `F${n}`), next: `F${(numbers.at(-1) ?? 0) + 1}` }
 }
 
 /** A segment can be run once the owner has labelled it. */

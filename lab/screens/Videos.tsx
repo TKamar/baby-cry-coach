@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useRef, useState } from 'react'
 import { deleteAllLabData, deleteVideo, labDb } from '../db'
 import { hashFile } from '../hash'
-import { makeSegment, type AgeBand, type Source, type Video } from '../model'
+import { familyChoices, makeSegment, type AgeBand, type Source, type Video } from '../model'
 import { closeVideo, openVideo } from '../runner/video'
 import { buttonClass, errorText, panelClass, quietButtonClass, seconds, objectUrl, videoNames, type OpenFiles } from './shared'
 
@@ -19,6 +19,7 @@ export function Videos({ files, openFile }: Props) {
   const [selected, setSelected] = useState<string>()
   const [pending, setPending] = useState<{ id: string; durationSec: number }>()
   const [source, setSource] = useState<Source>('own')
+  const [familyChoice, setFamilyChoice] = useState('F1')
   const [ageBand, setAgeBand] = useState<AgeBand>('0-3')
   const [adultInView, setAdultInView] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -26,6 +27,9 @@ export function Videos({ files, openFile }: Props) {
   const player = useRef<HTMLVideoElement>(null)
   const url = objectUrl(selected ? files.get(selected) : undefined)
   const video = videos.find((v) => v.id === selected)
+  const families = familyChoices(videos)
+  // A choice whose last video was deleted falls back to a new family.
+  const family = [...families.existing, families.next].includes(familyChoice) ? familyChoice : families.next
 
   async function choose(file: File | undefined) {
     if (!file) return
@@ -52,7 +56,7 @@ export function Videos({ files, openFile }: Props) {
 
   async function saveVideo() {
     if (!pending) return
-    const record: Video = { id: pending.id, source, ageBand, durationSec: pending.durationSec, addedAt: Date.now() }
+    const record: Video = { id: pending.id, family, source, ageBand, durationSec: pending.durationSec, addedAt: Date.now() }
     await labDb.videos.add(record)
     setSelected(pending.id)
     setPending(undefined)
@@ -111,6 +115,17 @@ export function Videos({ files, openFile }: Props) {
               </select>
             </label>
             <label className="text-sm">
+              Family
+              <select className="ms-2 rounded bg-slate-800 p-1" value={family} onChange={(e) => setFamilyChoice(e.target.value)}>
+                {families.existing.map((f) => (
+                  <option key={f} value={f}>
+                    {f}
+                  </option>
+                ))}
+                <option value={families.next}>New family ({families.next})</option>
+              </select>
+            </label>
+            <label className="text-sm">
               Baby's age
               <select className="ms-2 rounded bg-slate-800 p-1" value={ageBand} onChange={(e) => setAgeBand(e.target.value as AgeBand)}>
                 <option value="0-3">0–3 months</option>
@@ -121,6 +136,10 @@ export function Videos({ files, openFile }: Props) {
             <button className={buttonClass} onClick={() => void saveVideo()}>
               Save video ({seconds(pending.durationSec)})
             </button>
+            <p className="w-full text-sm text-slate-400">
+              Every video of the same baby gets the same family code; all your own clips are F1. The results never judge a
+              family with what was learned from its own videos. The code says nothing else about the family.
+            </p>
           </div>
         )}
       </section>
@@ -140,7 +159,7 @@ export function Videos({ files, openFile }: Props) {
                     {name}
                   </button>
                   <span>
-                    {v.source}, {v.ageBand} months, {seconds(v.durationSec)}, {count} segment{count === 1 ? '' : 's'}
+                    {v.family}, {v.source}, {v.ageBand} months, {seconds(v.durationSec)}, {count} segment{count === 1 ? '' : 's'}
                   </span>
                   {!files.has(id) && <span className="text-slate-500">open the file again to use it</span>}
                   <button className={`${quietButtonClass} ms-auto`} onClick={() => void removeVideo(id, name)}>
@@ -152,7 +171,8 @@ export function Videos({ files, openFile }: Props) {
           </ul>
         )}
         <p className="mt-3 text-sm text-slate-400">
-          A family that withdraws: open their video once to see its V number, then delete it. Its labels and scores go with it.
+          A family that withdraws: open one of their videos to see its family code, then delete every video with that code. Their
+          labels and scores go with them.
         </p>
       </section>
 

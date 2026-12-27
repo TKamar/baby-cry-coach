@@ -5,7 +5,7 @@ From the [product spec](spec/product-spec.md). Stages 0 to 2 cost nothing.
 ## Stage 0: feasibility (1–2 weeks)
 
 - [x] Test page that runs MediaPipe (`@mediapipe/tasks-vision` Face, Hand and Pose Landmarker; `@mediapipe/tasks-audio` YAMNet) on real baby videos, with consent: the [Stage 0 lab](../README.md#stage-0-lab) (`lab/`, `npm run lab`). [Design](specs/2026-12-24-stage0-sensor-feasibility.md), [consent note](stage0/consent-he.md). The clips are the owner's and friends' phone videos.
-- [ ] Decide per sign whether the sensors detect it reliably, against the owner's blind labels (a second person labels a sample, to show how far two people agree). **Camera** when both the caught and quiet rates reach 75%, **confirm** (pre-ticked for the parent) at 60%, otherwise **ask**: the sign stays a "guided observation" question. Results go in `docs/stage0/`.
+- [ ] Decide per sign whether the sensors detect it reliably, against the owner's blind labels (a second person labels a sample, to show how far two people agree). **Camera** when both the caught and quiet rates reach 75%, **confirm** (pre-ticked for the parent) at 60%, otherwise **ask**: the sign stays a "guided observation" question. Each family is judged with a cut-off learned from the other families only, so a sign needs at least 3 families with it and 3 without. Results go in `docs/stage0/`.
 
 ## Stage 1: MVP (4–6 weeks)
 

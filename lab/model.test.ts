@@ -1,8 +1,30 @@
 import { describe, expect, it } from 'vitest'
 import { SENSOR_SIGN_IDS, type SensorSignId } from '../src/sensors'
-import { applyLabels, canRun, LabelsLockedError, makeSegment, pickForSecondLabeller, type LabelSet, type Segment, type SignLabel, type Video } from './model'
+import {
+  applyLabels,
+  canRun,
+  familyChoices,
+  LabelsLockedError,
+  makeSegment,
+  pickForSecondLabeller,
+  type LabelSet,
+  type Segment,
+  type SignLabel,
+  type Video,
+} from './model'
 
-const video = (durationSec: number, id = 'v'): Video => ({ id, source: 'own', ageBand: '0-3', durationSec })
+const video = (durationSec: number, id = 'v', family = 'F1'): Video => ({ id, family, source: 'own', ageBand: '0-3', durationSec })
+
+describe('familyChoices', () => {
+  it('starts at F1, the owner\'s own clips', () => {
+    expect(familyChoices([])).toEqual({ existing: [], next: 'F1' })
+  })
+
+  it('lists each family once in number order and offers the next number', () => {
+    const videos = [video(30, 'a', 'F2'), video(30, 'b', 'F10'), video(30, 'c', 'F1'), video(30, 'd', 'F2')]
+    expect(familyChoices(videos)).toEqual({ existing: ['F1', 'F2', 'F10'], next: 'F11' })
+  })
+})
 
 const labels = (value: SignLabel = 'absent'): LabelSet => ({
   signs: Object.fromEntries(SENSOR_SIGN_IDS.map((id) => [id, value])) as Record<SensorSignId, SignLabel>,

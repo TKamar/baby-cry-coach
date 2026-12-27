@@ -43,10 +43,10 @@ Stage 0 finds out, sign by sign, before Stage 1 builds video capture. Its result
 - **Consent:** a short Hebrew note the owner sends to friends (template in `docs/stage0/consent-he.md`, no names; a placeholder for the second labeller's name, which the owner fills in before sending). It says: watched only by the owner and the named second labeller, used only on the owner's computer and phone, never uploaded or shared with anyone else, deleted when Stage 0 ends, withdraw any time. The replies stay with the owner, outside the repo.
 - **Which moments (my call):** segments where the baby is fussing or crying, the moments a parent would open the app. Calm segments are not collected.
 - **Baby alone (my call):** Stage 1 will ask parents to film the baby alone, so the outcome is decided on segments where only the baby is in view. Segments with an adult's face, body or hands in view may still be labelled; they are marked "adult in view" and reported separately, because the models may track the adult instead.
-- **Variety matters more than count:** each tested sign needs segments where it appears and segments where it does not, from different videos. The owner aims for different babies, ages, angles and situations, and spreads segments across videos rather than taking many from one.
+- **Variety matters more than count:** each tested sign needs segments where it appears and segments where it does not, from different families. The owner aims for different babies, ages, angles and situations, and spreads segments across families and videos rather than taking many from one.
 - **Video formats:** videos sent by WhatsApp are H.264 and open everywhere, but are compressed, so results may be slightly pessimistic. iPhone originals (HEVC `.mov`) may not open in Chrome on Windows; the lab says so clearly, and the owner converts them locally if needed.
 - **Segments:** in each video the owner marks one or more 10-second segments (start time; fixed length). Each segment is one test case.
-- **Per video (my call):** source (own or friend) and the baby's age band (0–3, 3–6, 6–12 months). Nothing else about the family.
+- **Per video (my call):** source (own or friend), the baby's age band (0–3, 3–6, 6–12 months), and a family code (F1, F2…; every video of one baby shares it, and all the owner's own clips are F1; owner's decision). Nothing else about the family.
 - **Labels:** per segment and per tested sign, one of **present**, **absent** or **can't see** (the body part is out of view or hidden; my call). Plus "crying: yes or no" and "adult in view". **Labelling is blind:** the lab shows no scores for a segment until its labels are saved, and saved labels cannot change after its scores are shown.
 - **Second labeller (owner's decision):** one more person, named in the consent note, labels about 10 baby-alone segments from different videos, on the owner's computer. They see neither the owner's labels nor any scores. The lab keeps their labels as a separate set, and the report shows, per sign, how often the two people agreed (among segments both could see). If people agree on a sign less than 75% of the time, the 75% bar for the model means little; the report says so, but the agreement does not change the sign's outcome (my call).
 
@@ -80,17 +80,17 @@ Eleven signs from `src/content/signs.json`, plus the cry check. The measures are
 For each sign (all my calls except the 75% and 60% bars, which are the owner's):
 
 1. **Which segments count:** baby-alone segments, fussing and crying together, where the sign is labelled present or absent. "Can't see" segments do not count for that sign: the question is whether the model sees the sign when a person could. The report also shows crying-only and adult-in-view results; they do not change the outcome.
-2. **Leave one video out:** for each segment, the cut-off is chosen from the segments of all other videos (the one that maximises the average of the two rates below), and that cut-off judges this segment. Choosing it on the same video, with the same baby, light and angle, would flatter every sign.
+2. **Leave one family out (owner's decision):** for each segment, the cut-off is chosen from the segments of all other families (the one that maximises the average of the two rates below), and that cut-off judges this segment. Choosing it on the same baby, in the same home, light and angle, would flatter every sign, and leaving out only one video would not prevent that when a family sent several videos, as the owner's own clips will be.
 3. **Caught rate:** of the segments labelled present, the share judged present. **Quiet rate:** of the segments labelled absent, the share judged absent.
 4. A segment where the sign is visible to a person but the model found nothing counts as judged absent, which is what the app would do. It is never dropped.
 5. **Outcome:**
    - **camera:** both rates at least 75%;
    - **confirm:** both rates at least 60%;
    - **ask:** anything lower;
-   - **not enough clips:** fewer than 5 segments labelled present or fewer than 5 absent, or either group coming from fewer than 3 videos. The sign stays a question and the report says it was not tested.
+   - **not enough clips:** fewer than 5 segments labelled present or fewer than 5 absent, or either group coming from fewer than 3 families. The sign stays a question and the report says it was not tested.
 6. **The cry check** goes through the same rates and bars against "crying: yes or no", over all collected segments. Stage 1 decides how a result is used (for example, the app confirms crying and shows loudness only on "camera").
 
-The rule is fixed before any labels exist; changing it after seeing results needs the owner's decision, recorded in the report.
+The rule is fixed before any labels exist; changing it after seeing results needs the owner's decision, recorded in the report. (Leaving out a family rather than a video was the owner's decision on 2026-12-27, before any clip was collected.)
 
 ## Phone speed check
 
@@ -100,7 +100,7 @@ The owner opens the lab on their phone over home Wi-Fi and runs one 10-second se
 
 - Videos are opened from the device and never copied, uploaded or saved by the lab.
 - The lab keeps labels and scores in its own browser storage, keyed by a SHA-256 of the file's contents, so reopening a file finds its labels. File names are never stored.
-- **Export:** one JSON file with segments renumbered `S01`, `S02`…, source, age band, labels, scores per sign at 10 and 5 fps, found rates and timing. No hashes, names, frames or sound. This file and the report are the only Stage 0 data that enter the repo.
+- **Export:** one JSON file with segments, videos and families renumbered (`S01`, `V01`, `F01`…), source, age band, labels, scores per sign at 10 and 5 fps, found rates and timing. No hashes, names, frames or sound. This file and the report are the only Stage 0 data that enter the repo.
 
 ## Approaches considered
 
@@ -114,7 +114,7 @@ The owner opens the lab on their phone over home Wi-Fi and runs one 10-second se
 - **Dependencies:** `@mediapipe/tasks-vision` and `@mediapipe/tasks-audio` 1.5.0 (Apache-2.0). The WASM runtime is served from the installed package, not a CDN.
 - **Models:** a script downloads them from Google's model storage into `lab/public/mediapipe/models/` (git-ignored, with the WASM files beside it) and checks a SHA-256 pinned in the script. Face landmarker 3.6 MB, hand landmarker 7.5 MB, pose landmarker full 9.0 MB (lite 5.5 MB), YAMNet 3.9 MB.
 - **`src/sensors/`:** pure functions from model output (blendshape maps, landmark arrays, YAMNet class scores) to per-frame measures and per-segment sign scores. No MediaPipe calls, no I/O, no React; plain input types of its own. Unit tests with hand-made landmark data. Stage 1 imports these.
-- **Scoring code** (leave one out, rates, outcome rule, the minimum of 5): pure and unit-tested, in the lab.
+- **Scoring code** (leave one family out, rates, outcome rule, the minimums): pure and unit-tested, in the lab.
 - **Lab screen:** English only, for the owner; not part of the app's he/en strings (my call). React and Tailwind like the app.
 - **Checks:** unit tests run in `npm test` (the Vitest include grows to cover the lab), `tsc -b` type-checks the lab, lint covers it. No e2e test for the lab: it is not shipped and needs real videos; it is checked by hand in the browser. CI does not download models.
 
