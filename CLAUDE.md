@@ -48,5 +48,5 @@ The product spec is `docs/spec/product-spec.md` (Hebrew, public edition; researc
 - `src/db/`: Dexie schema, log context and follow-up helpers.
 - `src/sensors/`: Stage 0 sign scores (face, hands, body, crying). `lab/`: the Stage 0 lab (screens, MediaPipe runner, leave-one-family-out evaluation in `lab/analysis/`, numbers-only export). `docs/stage0/`: consent note and, later, results.
 - `e2e/`: Playwright specs; `e2e/fixtures.ts` has the `lang` option, the CSP-violation guard and helpers that read texts from the locale files.
-- `public/_headers`: production response headers (Cloudflare Pages); `vite.config.ts` serves its `/*` block in `vite preview`.
+- `public/_headers`: production response headers (Cloudflare serves them with the static files); `vite.config.ts` serves its `/*` block in `vite preview`. `wrangler.jsonc`: the Cloudflare Worker, static files only ([ADR 0003](docs/adr/0003-hosting-cloudflare-workers.md)).
 - `docs/PROCESS.md`: how we work. `docs/ROADMAP.md`: what to build next. `docs/adr/`: decisions.

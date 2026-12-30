@@ -1,6 +1,6 @@
 import { expect, test } from './fixtures'
 
-// The same headers Cloudflare Pages serves from public/_headers; `vite preview` serves them too,
+// The same headers Cloudflare serves from public/_headers; `vite preview` serves them too,
 // so every e2e test runs under the production Content Security Policy.
 test('the app is served with strict security headers', async ({ page }) => {
   const response = await page.goto('/')

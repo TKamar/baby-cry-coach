@@ -14,7 +14,7 @@ How every change to Listening Coach is specified, built, checked and shipped. Th
 | 6 | **Review** | Correctness, security, simplicity; findings fixed with a test | `/code-review`, `security-review`, `simplify`, `superpowers:requesting-code-review` |
 | 7 | **Verify** | The real app in a browser, phone size, he + en | `superpowers:verification-before-completion`, Playwright |
 | 8 | **Integrate** | Pull request using the template; all CI jobs green; the owner merges | `superpowers:finishing-a-development-branch` |
-| 9 | **Deploy** | Cloudflare Pages: a preview URL per PR, production from `main` ([ADR 0002](adr/0002-hosting-cloudflare-pages.md)); open the preview on a phone in he + en before merging | `engineering:deploy-checklist` |
+| 9 | **Deploy** | Cloudflare Workers: a preview URL per branch, production from `main` ([ADR 0003](adr/0003-hosting-cloudflare-workers.md)); open the preview on a phone in he + en before merging | `engineering:deploy-checklist` |
 
 Small fixes may skip stages 1–4, never 5–8.
 

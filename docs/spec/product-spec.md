@@ -11,7 +11,7 @@ Tom · 20 בדצמבר 2026
 > **עדכונים מאז האפיון:**
 >
 > - הקוד במאגר **ציבורי** ולא פרטי, כי בתוכנית החינמית של GitHub הגנת הענף ו-CodeQL זמינים רק למאגר ציבורי.
-> - האירוח הוא Cloudflare Pages ([ADR 0002](../adr/0002-hosting-cloudflare-pages.md)).
+> - האירוח הוא Cloudflare Workers, כקבצים סטטיים ([ADR 0003](../adr/0003-hosting-cloudflare-workers.md)), במקום Cloudflare Pages ([ADR 0002](../adr/0002-hosting-cloudflare-pages.md)).
 >
 > המקור המלא נשאר אצל הבעלים ולא נכנס למאגר. ראו [README](README.md).
 

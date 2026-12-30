@@ -1,0 +1,19 @@
+// The Cloudflare Worker that serves the app: static files only, no Worker script and no bindings.
+// Workers Builds runs `npm run build`, then `npx wrangler deploy` (main) or `npx wrangler preview` (other branches).
+// Settings here win over the dashboard on every deploy. See docs/adr/0003-hosting-cloudflare-workers.md.
+{
+  "name": "baby-cry-coach",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // The Vite build output. Security headers come from dist/_headers (copied from public/_headers).
+    "directory": "./dist",
+    // Unknown paths get the app page. Routes are hash-based (#/identify), so this only catches mistyped URLs.
+    "not_found_handling": "single-page-application"
+  },
+  // https://baby-cry-coach.tomer-kamar.workers.dev for main, and a preview URL for other branches.
+  "workers_dev": true,
+  "preview_urls": true,
+  // `wrangler preview` (branch builds) requires this block. Empty: a branch's Preview uses the
+  // settings above, so it serves the same files with the same _headers.
+  "previews": {}
+}
