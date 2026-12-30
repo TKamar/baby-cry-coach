@@ -1,5 +1,5 @@
 // The Cloudflare Worker that serves the app: static files only, no Worker script and no bindings.
-// Workers Builds runs `npm run build`, then `npx wrangler deploy` with this file.
+// Workers Builds runs `npm run build`, then `npx wrangler deploy` (main) or `npx wrangler preview` (other branches).
 // Settings here win over the dashboard on every deploy. See docs/adr/0003-hosting-cloudflare-workers.md.
 {
   "name": "baby-cry-coach",
@@ -12,5 +12,8 @@
   },
   // https://baby-cry-coach.tomer-kamar.workers.dev for main, and a preview URL for other branches.
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // `wrangler preview` (branch builds) requires this block. Empty: a branch's Preview uses the
+  // settings above, so it serves the same files with the same _headers.
+  "previews": {}
 }

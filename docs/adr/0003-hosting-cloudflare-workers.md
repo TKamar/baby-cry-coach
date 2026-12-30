@@ -16,13 +16,14 @@
 
 - **Cloudflare Workers with static assets, built from GitHub by Workers Builds.**
   - `main` deploys to production at https://baby-cry-coach.tomer-kamar.workers.dev.
-  - Other branches get a preview URL on the same `workers.dev` subdomain.
+  - Other branches get a Cloudflare Preview: a separate copy of the Worker, named after the branch, with its own URL on the same `workers.dev` subdomain (`<branch>-baby-cry-coach.tomer-kamar.workers.dev`).
 - **`wrangler.jsonc` in the repository describes the Worker.**
   - It serves static assets only: the `dist/` folder. There is no Worker script, no binding and no server code.
   - Unknown paths return the app page (`single-page-application`), as Pages did. The app uses hash routes (`#/identify`), so this only affects mistyped URLs.
   - It turns on `workers.dev` and preview URLs.
+  - It has an empty `previews` block. `wrangler preview` refuses to run without one, and an empty block means a Preview uses the same settings as production: the same files and the same `_headers`.
 - **Build and deploy:**
-  - Cloudflare runs `npm run build`, then `npx wrangler deploy`.
+  - Cloudflare runs `npm run build`, then `npx wrangler deploy` on `main` and `npx wrangler preview` (open beta) on other branches.
   - Node comes from `.nvmrc`.
 - **Security headers are unchanged.** Workers static assets read the same `_headers` file that Pages did.
 - **Wrangler is not a project dependency.**
@@ -41,7 +42,7 @@
   - The Worker's own settings live in `wrangler.jsonc`, and they win over the dashboard on every deploy. Change them in the repository.
   - The build settings (build and deploy commands, which branches build) stay in the Cloudflare dashboard.
 - **HTTPS strictness (HSTS):** `*.workers.dev` is on the HSTS preload list through `.dev`. A custom domain later gets HSTS in its zone settings.
-- **Preview URLs** are public but unlisted, as with Pages. They hold no user data, because all data stays on the phone.
+- **Preview URLs** are public but unlisted, as with Pages. They hold no user data, because all data stays on the phone. On the free plan Cloudflare keeps up to 100 Previews per Worker and deletes the oldest after that.
 - **Production still moves only when a pull request merges into `main`**, which requires every check.
 - **0002's other consequences still hold:**
   - Trusted Types are not enforced.
